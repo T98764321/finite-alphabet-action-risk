@@ -10,7 +10,7 @@ The release is organized around the following experimental components:
 |---|---|---|
 | Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | Selected audit and phase tables under `results/` |
 | Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | Decoder, calibration, and phase-audit tables under `results/` |
-| Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | Independent seed-20–39 replication under `operational_packet_erasure_independent_seed20_39/` |
+| Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | Main seed-0–19 data under `operational_packet_erasure_results/`; independent replications under the corresponding seed-range directories |
 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | Bitstream fallback audit | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
 | Action-risk predictive validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
@@ -33,7 +33,19 @@ In the V61 matched-rate comparison, the layered code has higher reconstruction d
 
 The `results/` directory contains selected seed-level, trajectory-level, calibration, audit, and summary tables. Raw trajectory archives and exploratory or pilot outputs are not part of this curated release.
 
-The matched-rate data committed under `operational_packet_erasure_independent_seed20_39/` are an independent seed-20–39 replication. They are not the row-level source of the V61 matched-rate table: aggregating the committed seed-level rows does not reproduce that table's reported values. The associated runner defaults to 20 seeds starting at seed 0, but the manuscript's matched-rate table does not identify its seed IDs explicitly. Accordingly, the independent replication should be used as a robustness check, not represented as an exact reproduction of the manuscript table.
+### Matched-rate table provenance
+
+The V61 matched-rate table is computed from the seed-level file:
+
+`experiments/operational_packet_erasure/operational_packet_erasure_results/operational_packet_erasure_seed_results.csv`
+
+The reported table uses the `baseline` configuration, (N=48), 100 blocks per seed, `sigma_y=0`, and `fallback_action=0), with seeds 0–19. Aggregating these 20 seed clusters reproduces all eight reported layered/flat means across the four erasure settings to the five decimal places shown in the manuscript.
+
+The file under `operational_packet_erasure_local_reproduction/` is a separate local reproduction of the seed-0–19 run. Its file hash differs from the main result file, but the selected (N=48) matched-rate aggregates agree exactly at the reported precision.
+
+The directories `operational_packet_erasure_independent_seed20_39/`, `operational_packet_erasure_independent_seed40_59/`, and `operational_packet_erasure_independent_seed60_99/` contain independent seed-range replications. They are robustness checks, not the row-level source of the V61 matched-rate table, and should not be pooled into or substituted for its reported estimates.
+
+### Other evaluation roles
 
 The disjoint closed-loop evaluation and the action-risk predictive validation are distinct evaluation lines. The stopped-regret/costate audit reuses the disjoint closed-loop trajectories rather than constituting an independent experiment.
 
