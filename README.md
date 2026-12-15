@@ -8,8 +8,8 @@ The release is organized around the following experimental components:
 
 | Component | Main code | Evidence |
 |---|---|---|
-| Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | `results/experiment07*` |
-| Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | `results/experiment07H*`, `results/experiment07I*` |
+| Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | Selected audit and phase tables under `results/` |
+| Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | Decoder, calibration, and phase-audit tables under `results/` |
 | Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | `operational_packet_erasure_independent_seed20_39/` |
 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | Bitstream fallback audit | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
@@ -39,7 +39,7 @@ The seed ranges identify separate evaluation roles in the experimental design. I
 
 The Python scripts are provided as the experiment implementations. Run them from the repository root so their relative paths resolve as intended. The selected result tables are included to make the reported analyses inspectable without rerunning every experiment.
 
-A consolidated dependency specification and exact execution commands will be added after checking the imports and command-line interfaces of the selected scripts.
+The pinned third-party dependencies are listed in `requirements.txt`. Each script exposes its supported command-line options through `--help`; run computational scripts individually from the repository root.
 
 ## Scope of this release
 
