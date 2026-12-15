@@ -11,7 +11,7 @@ import continuous_cost_selector_experiment as base
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "continuous_cost_mean_shift_runs" / "independent_280_319"
+OUT = ROOT / "results" / "continuous_cost_mean_shift_independent_280_319"
 
 SEEDS = tuple(range(280, 320))
 NS = (24, 48, 96)
