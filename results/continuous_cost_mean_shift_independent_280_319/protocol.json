@@ -5,7 +5,7 @@
   "block_lengths": [24, 48, 96],
   "scenarios": {
     "none": [0.0, 0.0, 0.0],
-    "mild_progressive": [0.05, 0.10, 0.20],
+    "mild_progressive": [0.0, 0.0, 0.0],
     "base_loss_stress": [0.25, 0.10, 0.05]
   },
   "mean_shift_levels": [0.0, 0.5, 1.0],
@@ -17,11 +17,7 @@
   "common_random_numbers": ["source", "state", "plant_noise", "erasure_masks"],
   "nominal_selector": "Uses the alpha=0 nominal excess-drift matrix for all alpha.",
   "shifted_mean_oracle": "Uses the excess-drift matrix evaluated at the shifted conditional means; included as a diagnostic comparator.",
-  "inference": {
-    "cluster_unit": "seed/codebook",
-    "bootstrap_replicates": 10000,
-    "bootstrap_type": "paired seed-cluster bootstrap"
-  },
+  "inference": {"cluster_unit": "seed/codebook", "bootstrap_replicates": 10000, "bootstrap_type": "paired seed-cluster bootstrap"},
   "event_margin_diagnostic": {
     "event": "V(Y_next) > 0.7*V(Y) + 0.15",
     "mc_samples_per_alpha_class_action": 200000,
@@ -30,6 +26,6 @@
     "near_threshold_tolerance": 0.001,
     "near_threshold_observations": 0,
     "smallest_observed_absolute_margin": 0.0109355,
-    "interpretation": "The threshold event is empirically separated on this operating grid; zero Brier score is not evidence of non-degenerate probability calibration."
+    "interpretation": "Empirical separation on this operating grid; zero Brier score is not evidence of non-degenerate probability calibration."
   }
 }

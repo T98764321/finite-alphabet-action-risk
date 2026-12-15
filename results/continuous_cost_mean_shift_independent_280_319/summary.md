@@ -21,8 +21,8 @@ Run from the repository root:
 
 ~~~bash
 python scripts/continuous_cost_mean_shift_validation.py --help
-python scripts/continuous_cost_mean_shift_validation.py --outdir results/continuous_cost_mean_shift_runs/independent_280_319
+python scripts/continuous_cost_mean_shift_validation.py --outdir results/continuous_cost_mean_shift_independent_280_319
 python scripts/continuous_cost_mean_shift_event_diagnostic.py --mc-samples 200000
 ~~~
 
-The validation script writes seed-level metrics, paired seed-cluster bootstrap summaries, and its protocol record. The diagnostic script writes the event-margin quantiles by shift level, source class, and action. Existing selector-development scripts and result directories are retained separately for provenance.
+The validation script writes seed-level metrics, paired seed-cluster bootstrap summaries, and its protocol record. The diagnostic script writes event-margin quantiles by shift level, source class, and action. Earlier selector-development outputs remain available as historical records.
