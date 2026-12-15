@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "b_max": 0.7518333861,
+    "r_max": 1.2328828005937953,
+    "min_action_norm": 0.7579035528,
+    "min_pairwise_action_separation": 1.1993689807,
+    "rho": 0.02,
+    "delta": 0.01,
+    "m_err": 0.7428668851,
+    "alpha_rho_over_delta": 2.0,
+    "mu_m_err_over_rho": 37.143344254999995
+  },
+  "perturbation_radii": {
+    "spectral_norm_delta_B": 0.005,
+    "center_displacement_norm": 0.005,
+    "absolute_delta_rho": 0.001,
+    "absolute_delta_delta": 0.001
+  },
+  "perturbed_parameter_bounds": {
+    "b_upper": 0.7568333861,
+    "rho_min": 0.019,
+    "rho_max": 0.021,
+    "delta_max": 0.011,
+    "alpha_lower": 1.7272727272727273,
+    "mu_local_lower": 35.22046688663957
+  },
+  "action_output_bounds": {
+    "correct_center_action_upper": 0.0158935011081,
+    "correct_external_action_upper": 0.0083251672471,
+    "wrong_center_source_lower": 0.7320614707584311,
+    "wrong_external_center_action_lower": 0.7396298046194311,
+    "wrong_external_other_action_lower": 1.171146651585962
+  },
+  "strict_checks": {
+    "correct_center_action_inside_center": true,
+    "correct_external_action_inside_center": true,
+    "wrong_action_from_center_source_outside_center": true,
+    "wrong_center_action_from_external_source_outside_center": true,
+    "wrong_external_action_from_external_source_outside_center": true,
+    "b_less_than_one": true,
+    "b_less_than_alpha": true,
+    "mu_greater_than_one": true
+  },
+  "all_checks_pass": true,
+  "interpretation": "Deterministic local robustness certificate for the stated operator, center, and radius perturbation neighborhood. This is not a probabilistic noise guarantee."
+}

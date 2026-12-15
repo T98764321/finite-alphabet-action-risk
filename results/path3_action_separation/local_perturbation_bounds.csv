@@ -1,0 +1,12 @@
+quantity,value
+b_upper,0.7568333861
+rho_min,0.019
+rho_max,0.021
+delta_max,0.011
+alpha_lower,1.7272727272727273
+mu_local_lower,35.22046688663957
+correct_center_action_upper,0.0158935011081
+correct_external_action_upper,0.0083251672471
+wrong_center_source_lower,0.7320614707584311
+wrong_external_center_action_lower,0.7396298046194311
+wrong_external_other_action_lower,1.171146651585962

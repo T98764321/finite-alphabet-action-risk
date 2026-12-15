@@ -1,0 +1,74 @@
+{
+  "study": "V34 independent fresh-seed paired closed-loop replication with large-block extension",
+  "seed_start": 200,
+  "seed_count": 40,
+  "seeds": [
+    200,
+    239
+  ],
+  "N_values": [
+    4,
+    8,
+    12,
+    24,
+    48,
+    96
+  ],
+  "large_block_allocation_note": "N=24,48,96 use the fixed (16,4,4) eight-bit nested-codebook allocation specified for the V34 large-block risk-aware study; P0/P1/P2 fallback semantics are retained for the paired closed-loop comparison.",
+  "horizon": 100,
+  "erasure_levels": [
+    0.05,
+    0.2
+  ],
+  "sigma_y": 0.005,
+  "targets": [
+    0.3,
+    0.1,
+    0.02
+  ],
+  "codebook_allocations": {
+    "4": [
+      6,
+      8,
+      4
+    ],
+    "8": [
+      35,
+      57,
+      13
+    ],
+    "12": [
+      210,
+      431,
+      44
+    ],
+    "24": [
+      16,
+      4,
+      4
+    ],
+    "48": [
+      16,
+      4,
+      4
+    ],
+    "96": [
+      16,
+      4,
+      4
+    ]
+  },
+  "source_law": "iid uniform on {0,1,2,3} at each time and coordinate",
+  "initial_state_law": "V34 source-conditioned region sampler using the first source block",
+  "protocols": {
+    "P0": "zero-fallback",
+    "P1": "nearest-Base-fallback",
+    "P2": "best-of-two-fallback"
+  },
+  "stage_cost": "y.T @ H @ y + u.T @ u",
+  "plant": "y_next = u - B @ y + xi",
+  "paired_randomness": "shared sources, erasure uniforms, initial state, and process noise across P0/P1/P2; separate deterministic streams by source/channel/state/noise",
+  "independent_unit": "seed/codebook cluster; N parallel paths and time steps are not treated as independent replicates",
+  "max_abs_costate_identity_residual": 7.275957614183426e-11,
+  "no_E4_or_07_module_dependency": true
+}

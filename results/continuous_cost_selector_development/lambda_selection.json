@@ -1,0 +1,41 @@
+{
+  "0.0": {
+    "mean_D": 0.6010329861111112,
+    "mean_relative_J_L_gap": 0.08301811450927978,
+    "feasible": false
+  },
+  "0.25": {
+    "mean_D": 0.6029065393518519,
+    "mean_relative_J_L_gap": 0.03432041620081239,
+    "feasible": false
+  },
+  "0.5": {
+    "mean_D": 0.6109360532407409,
+    "mean_relative_J_L_gap": -0.024942339037065657,
+    "feasible": true
+  },
+  "1.0": {
+    "mean_D": 0.6407118055555555,
+    "mean_relative_J_L_gap": -0.13867964514514836,
+    "feasible": true
+  },
+  "2.0": {
+    "mean_D": 0.6816493055555556,
+    "mean_relative_J_L_gap": -0.22542705988447573,
+    "feasible": true
+  },
+  "4.0": {
+    "mean_D": 0.7123683449074074,
+    "mean_relative_J_L_gap": -0.25963849337038636,
+    "feasible": true
+  },
+  "8.0": {
+    "mean_D": 0.7292809606481482,
+    "mean_relative_J_L_gap": -0.2693482047714116,
+    "feasible": true
+  },
+  "_frozen_choice": {
+    "lambda_L": 0.5,
+    "rule": "Lowest mean distortion among lambdas whose pooled mean relative J_L gap is at most 2%."
+  }
+}

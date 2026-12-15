@@ -1,0 +1,6 @@
+epsilon_target,passing_grid_cells,total_grid_cells,passing_fraction,global_simultaneous_pass
+0.01,147,147,1.0,True
+0.025,147,147,1.0,True
+0.05,147,147,1.0,True
+0.1,147,147,1.0,True
+0.15,112,147,0.7619047619047619,False

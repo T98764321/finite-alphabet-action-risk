@@ -1,0 +1,69 @@
+# Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures
+
+This repository contains the selected experiment code and numerical evidence supporting the V61 research manuscript.
+
+## Repository scope
+
+The release is organized around the following experimental components:
+
+| Component | Main code | Evidence |
+|---|---|---|
+| Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | `results/experiment07*` |
+| Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | `results/experiment07H*`, `results/experiment07I*` |
+| Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | `operational_packet_erasure_independent_seed20_39/` |
+| Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
+| Bitstream fallback audit | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
+| Action-risk predictive validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
+| Continuous-cost selector development and held-out evaluation | `scripts/continuous_cost_selector_experiment.py` | `results/continuous_cost_selector_development/`, `results/continuous_cost_selector_heldout/` |
+| Predictive phase analysis | `scripts/path1_phase_transition.py`, `scripts/seed_block_predictive_calibration.py` | `results/path1_phase_transition/`, `results/seed_block_phase_figures/` |
+| Local action-separation certificate | `scripts/path3_action_separation_feasibility.py` | `results/path3_action_separation/` |
+
+## Interpretation of reported metrics
+
+The experiments report distinct quantities that should not be conflated:
+
+- Reconstruction distortion measures reconstruction quality.
+- The step-level event rate measures the frequency of the specified Lyapunov event.
+- The source–action pair score evaluates the corresponding paired prediction or selection task.
+- Cumulative LQR cost measures closed-loop control performance.
+
+The layered mechanism improves both reconstruction distortion and the Lyapunov event rate relative to the 8-bit `base_only` ablation across the reported held-out conditions. Against the equal-rate flat baseline, the supported reconstruction-distortion advantage is specific to `mild_progressive` erasures and is accompanied by a higher Lyapunov event rate. This does not establish an overall control-performance improvement.
+
+## Data organization
+
+The `results/` directory contains selected seed-level, trajectory-level, calibration, audit, and summary tables. Raw trajectory archives and exploratory or pilot outputs are not part of this curated release.
+
+The seed ranges identify separate evaluation roles in the experimental design. In particular, the disjoint closed-loop evaluation and the action-risk predictive validation are distinct evaluation lines. The stopped-regret/costate audit reuses the disjoint closed-loop trajectories rather than constituting an independent experiment.
+
+## Reproducibility
+
+The Python scripts are provided as the experiment implementations. Run them from the repository root so their relative paths resolve as intended. The selected result tables are included to make the reported analyses inspectable without rerunning every experiment.
+
+A consolidated dependency specification and exact execution commands will be added after checking the imports and command-line interfaces of the selected scripts.
+
+## Scope of this release
+
+This repository is a curated computational release. It does not include the manuscript source or compiled PDF, temporary files, backup scripts, pilot outputs, or raw NPZ trajectory archives.
+
+## Environment
+
+The curated scripts were syntax-checked with Python in the project environment.
+The directly used third-party dependencies and tested versions are pinned in
+`requirements.txt`. Install them with:
+
+    python -m pip install -r requirements.txt
+
+Run commands from the repository root so that relative result paths resolve
+as intended. Individual script options can be inspected with `--help`.
+The included result tables are curated outputs used for the reported analyses;
+rerunning computational experiments may be expensive.
+
+## Main analysis entry points
+
+- `scripts/run_action_risk_predictive_validation.py`
+- `scripts/continuous_cost_selector_experiment.py`
+- `scripts/derive_selector_stage_decomposition.py`
+- `scripts/path1_phase_transition.py`
+- `scripts/path3_action_separation_feasibility.py`
+- `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py`
+- `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`

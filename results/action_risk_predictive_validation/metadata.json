@@ -1,0 +1,71 @@
+{
+  "seed_clusters": 40,
+  "seed_range": [
+    240,
+    279
+  ],
+  "blocks_per_cluster_condition": 50,
+  "packet_state_noise_replays_per_block": 20,
+  "N_values": [
+    24,
+    48,
+    96
+  ],
+  "scenarios": {
+    "none": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mild_progressive": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "base_loss_stress": [
+      0.25,
+      0.1,
+      0.05
+    ]
+  },
+  "lambda_L_frozen": 0.5,
+  "codebook_allocation": [
+    16,
+    4,
+    4
+  ],
+  "d_child": 0.15,
+  "d_grandchild": 0.05,
+  "candidate_set": "256 generated nested paths plus one all-zero path (257 candidates), following the continuous-selector study description",
+  "source_law": "iid Uniform{0,1,2,3}",
+  "physical_validation": "sample state uniformly from source-conditioned balls and Gaussian noise; compare realized Delta V under applied action to correct-action Delta V on the same state/noise draw",
+  "inference_unit": "seed/codebook cluster",
+  "bootstrap_replicates": 4000,
+  "scope": "prescribed-source-law one-step validation; not a closed-loop stability guarantee",
+  "risk_matrix": [
+    [
+      0.0,
+      0.42959261472768967,
+      0.2872088976615924,
+      0.2872088976615925
+    ],
+    [
+      0.42610815850426953,
+      0.0,
+      1.1411674427818415,
+      1.1411674427818417
+    ],
+    [
+      0.2848793258845893,
+      1.1423223272282585,
+      0.0,
+      0.7163260604763838
+    ],
+    [
+      0.28487932588458925,
+      1.1423223272282585,
+      0.7163260604763839,
+      0.0
+    ]
+  ]
+}
