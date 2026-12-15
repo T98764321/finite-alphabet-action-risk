@@ -1,0 +1,35 @@
+{
+  "study": "independent continuous-cost mean-shift validation",
+  "seed_clusters": 40,
+  "seed_range_inclusive": [280, 319],
+  "block_lengths": [24, 48, 96],
+  "scenarios": {
+    "none": [0.0, 0.0, 0.0],
+    "mild_progressive": [0.05, 0.10, 0.20],
+    "base_loss_stress": [0.25, 0.10, 0.05]
+  },
+  "mean_shift_levels": [0.0, 0.5, 1.0],
+  "blocks_per_condition": 100,
+  "continuous_cost_multiplier": 0.5,
+  "selectors": ["hamming", "binary_risk", "continuous_nominal", "continuous_shifted_oracle", "flat"],
+  "state_law": "For source class s, sample uniformly from the 3D ball centered at c_s + alpha*r_s*u_s with radius (1-alpha)*r_s.",
+  "shift_direction": "u_s is the normalized B.T @ (a_j-a_s), where j minimizes the nominal off-diagonal cost in row s.",
+  "common_random_numbers": ["source", "state", "plant_noise", "erasure_masks"],
+  "nominal_selector": "Uses the alpha=0 nominal excess-drift matrix for all alpha.",
+  "shifted_mean_oracle": "Uses the excess-drift matrix evaluated at the shifted conditional means; included as a diagnostic comparator.",
+  "inference": {
+    "cluster_unit": "seed/codebook",
+    "bootstrap_replicates": 10000,
+    "bootstrap_type": "paired seed-cluster bootstrap"
+  },
+  "event_margin_diagnostic": {
+    "event": "V(Y_next) > 0.7*V(Y) + 0.15",
+    "mc_samples_per_alpha_class_action": 200000,
+    "combinations": 48,
+    "observed_event_probability_values": [0.0, 1.0],
+    "near_threshold_tolerance": 0.001,
+    "near_threshold_observations": 0,
+    "smallest_observed_absolute_margin": 0.0109355,
+    "interpretation": "The threshold event is empirically separated on this operating grid; zero Brier score is not evidence of non-degenerate probability calibration."
+  }
+}

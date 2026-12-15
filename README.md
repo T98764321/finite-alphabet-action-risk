@@ -1,6 +1,6 @@
 # Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures
 
-This repository contains the selected experiment code and numerical evidence supporting the V61 research manuscript.
+This repository contains the selected experiment code and numerical evidence supporting the current Route B manuscript revision V66. The manuscript source and compiled PDF are maintained separately from this curated computational repository.
 
 ## Repository scope
 
@@ -13,8 +13,9 @@ The release is organized around the following experimental components:
 | Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | Main seed-0–19 data under `operational_packet_erasure_results/`; independent replications under the corresponding seed-range directories |
 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | Bitstream fallback audit | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
-| Action-risk predictive validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
-| Continuous-cost selector development and held-out evaluation | `scripts/continuous_cost_selector_experiment.py` | `results/continuous_cost_selector_development/`, `results/continuous_cost_selector_heldout/` |
+| Independent pair-score prediction validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
+| Earlier continuous-cost selector development (historical) | `scripts/continuous_cost_selector_experiment.py` | `results/continuous_cost_selector_development/`, `results/continuous_cost_selector_heldout/` |
+| Corrected continuous-cost mean-shift validation | `scripts/continuous_cost_mean_shift_validation.py`, `scripts/continuous_cost_mean_shift_event_diagnostic.py` | `results/continuous_cost_mean_shift_independent_280_319/` |
 | Predictive phase analysis | `scripts/path1_phase_transition.py`, `scripts/seed_block_predictive_calibration.py` | `results/path1_phase_transition/`, `results/seed_block_phase_figures/` |
 | Local action-separation certificate | `scripts/path3_action_separation_feasibility.py` | `results/path3_action_separation/` |
 
@@ -31,7 +32,7 @@ In the V61 matched-rate comparison, the layered code has higher reconstruction d
 
 ## Data organization and evaluation roles
 
-The `results/` directory contains selected seed-level, trajectory-level, calibration, audit, and summary tables. Raw trajectory archives and exploratory or pilot outputs are not part of this curated release.
+The `results/` directory contains selected seed-level, trajectory-level, calibration, audit, and summary tables. The corrected mean-shift study uses direct sampling from the stated source-conditioned support balls; its protocol and numerical summary are recorded under `results/continuous_cost_mean_shift_independent_280_319/`. Running the study generates seed-level metrics and paired seed-cluster bootstrap summaries. Raw trajectory archives and exploratory or pilot outputs are not part of this curated release.
 
 ### Matched-rate table provenance
 
@@ -75,7 +76,9 @@ rerunning computational experiments may be expensive.
 ## Main analysis entry points
 
 - `scripts/run_action_risk_predictive_validation.py`
-- `scripts/continuous_cost_selector_experiment.py`
+- `scripts/continuous_cost_selector_experiment.py` (historical selector development)
+- `scripts/continuous_cost_mean_shift_validation.py`
+- `scripts/continuous_cost_mean_shift_event_diagnostic.py`
 - `scripts/derive_selector_stage_decomposition.py`
 - `scripts/path1_phase_transition.py`
 - `scripts/path3_action_separation_feasibility.py`
