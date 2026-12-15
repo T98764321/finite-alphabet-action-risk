@@ -39,9 +39,9 @@ The V61 matched-rate table is computed from the seed-level file:
 
 `experiments/operational_packet_erasure/operational_packet_erasure_results/operational_packet_erasure_seed_results.csv`
 
-The reported table uses the `baseline` configuration, (N=48), 100 blocks per seed, `sigma_y=0`, and `fallback_action=0), with seeds 0–19. Aggregating these 20 seed clusters reproduces all eight reported layered/flat means across the four erasure settings to the five decimal places shown in the manuscript.
+The reported table uses the `baseline` configuration, `N=48`, 100 blocks per seed, `sigma_y=0`, and `fallback_action=0`, using seeds 0–19. Aggregating these 20 seed clusters reproduces all eight reported layered/flat means across the four erasure settings to the five decimal places shown in the manuscript.
 
-The file under `operational_packet_erasure_local_reproduction/` is a separate local reproduction of the seed-0–19 run. Its file hash differs from the main result file, but the selected (N=48) matched-rate aggregates agree exactly at the reported precision.
+The file under `operational_packet_erasure_local_reproduction/` is a separate local reproduction of the seed-0–19 run. Its file hash differs from the main result file, but the selected `N=48` matched-rate aggregates agree exactly at the reported precision.
 
 The directories `operational_packet_erasure_independent_seed20_39/`, `operational_packet_erasure_independent_seed40_59/`, and `operational_packet_erasure_independent_seed60_99/` contain independent seed-range replications. They are robustness checks, not the row-level source of the V61 matched-rate table, and should not be pooled into or substituted for its reported estimates.
 
