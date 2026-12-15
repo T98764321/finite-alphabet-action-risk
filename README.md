@@ -50,17 +50,15 @@ The directories `operational_packet_erasure_independent_seed20_39/`, `operationa
 
 The disjoint closed-loop evaluation and the action-risk predictive validation are distinct evaluation lines. The stopped-regret/costate audit reuses the disjoint closed-loop trajectories rather than constituting an independent experiment.
 
-
-
 ### Supplementary mean-shift results
 
 The additional tables committed in `results/mean_shift_update/` extend the corrected mean-shift study:
 
 - `seed_metrics.csv` contains the seed-level results for seeds 280–319.
 - `paired_cluster_bootstrap.csv` contains the paired seed-cluster bootstrap comparisons.
-- `calibration_summary.csv` records the separate event-risk diagnostic for the tested event (V(Y_{t+1}) > 0.7V(Y_t) + 0.15).
+- `calibration_summary.csv` records the separate event-risk diagnostic for the event `V(Y_next) > 0.7 V(Y) + 0.15`.
 
-For this event definition and operating grid, the 48 source-class/action/shift combinations had empirical Monte Carlo event frequencies of 0 or 1, with no sampled margins within (10^{-3}) of the threshold. The zero Brier scores therefore reflect this empirical separation; they are not a non-degenerate probability-calibration result. The mean-shift experiment protocol and main findings remain documented in `results/continuous_cost_mean_shift_independent_280_319/`.
+For this event definition and operating grid, the 48 source-class/action/shift combinations had empirical Monte Carlo event frequencies of 0 or 1, with no sampled margins within `1e-3` of the threshold. The zero Brier scores reflect this empirical separation; they are not a non-degenerate probability-calibration result. The event-margin diagnostic script produces margin quantiles, whereas `calibration_summary.csv` is the archived summary from the separate calibration run. The mean-shift experiment protocol and main findings remain documented in `results/continuous_cost_mean_shift_independent_280_319/`.
 
 ## Reproducibility
 
