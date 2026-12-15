@@ -10,7 +10,7 @@ The release is organized around the following experimental components:
 |---|---|---|
 | Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | Selected audit and phase tables under `results/` |
 | Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | Decoder, calibration, and phase-audit tables under `results/` |
-| Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | `operational_packet_erasure_independent_seed20_39/` |
+| Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | Independent seed-20–39 replication under `operational_packet_erasure_independent_seed20_39/` |
 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | Bitstream fallback audit | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
 | Action-risk predictive validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
@@ -27,13 +27,15 @@ The experiments report distinct quantities that should not be conflated:
 - The source–action pair score evaluates the corresponding paired prediction or selection task.
 - Cumulative LQR cost measures closed-loop control performance.
 
-The layered mechanism improves both reconstruction distortion and the Lyapunov event rate relative to the 8-bit `base_only` ablation across the reported held-out conditions. Against the equal-rate flat baseline, the supported reconstruction-distortion advantage is specific to `mild_progressive` erasures and is accompanied by a higher Lyapunov event rate. This does not establish an overall control-performance improvement.
+In the V61 matched-rate comparison, the layered code has higher reconstruction distortion than the equal-rate flat code in each of the four reported erasure settings. The event-rate comparison is setting-dependent: the layered code has a lower event rate under base-loss stress, but a higher event rate in the other three matched-rate settings. The disjoint closed-loop study is a separate evaluation: it reports higher semantic distortion for the layered code throughout its tested grid, while the event-rate and cumulative-cost ordering depends on the erasure regime. These results do not support a blanket claim that the layered mechanism improves reconstruction and control performance over the flat baseline.
 
-## Data organization
+## Data organization and evaluation roles
 
 The `results/` directory contains selected seed-level, trajectory-level, calibration, audit, and summary tables. Raw trajectory archives and exploratory or pilot outputs are not part of this curated release.
 
-The seed ranges identify separate evaluation roles in the experimental design. In particular, the disjoint closed-loop evaluation and the action-risk predictive validation are distinct evaluation lines. The stopped-regret/costate audit reuses the disjoint closed-loop trajectories rather than constituting an independent experiment.
+The matched-rate data committed under `operational_packet_erasure_independent_seed20_39/` are an independent seed-20–39 replication. They are not the row-level source of the V61 matched-rate table: aggregating the committed seed-level rows does not reproduce that table's reported values. The associated runner defaults to 20 seeds starting at seed 0, but the manuscript's matched-rate table does not identify its seed IDs explicitly. Accordingly, the independent replication should be used as a robustness check, not represented as an exact reproduction of the manuscript table.
+
+The disjoint closed-loop evaluation and the action-risk predictive validation are distinct evaluation lines. The stopped-regret/costate audit reuses the disjoint closed-loop trajectories rather than constituting an independent experiment.
 
 ## Reproducibility
 
