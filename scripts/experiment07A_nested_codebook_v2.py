@@ -3,7 +3,7 @@
 Experiment 07A
 Random nested quaternary successive-refinement codebook.
 
-This is a finite-size construction experiment, NOT an optimality proof.
+This experiment evaluates a finite-size nested-codebook construction.
 
 Outputs:
   results/experiment07A/summary.csv
