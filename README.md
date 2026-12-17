@@ -9,16 +9,15 @@ Reproduction materials for [arXiv:2612.26515](https://arxiv.org/abs/2612.26515).
 | Paper component | Code | Saved results |
 |---|---|---|
 | Matched-rate packet-erasure experiment (VI-B, VII-A) | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`; `scripts/experiment07A_nested_codebook_v2.py` | `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` |
-| Bitstream fallback audit (VI-C, VII-B.1) | The seed-200–239 result set is retained; its bitstream replay script is not currently included. | `results/v34_closed_loop_bitstream_seed200_239/` |
+| Bitstream fallback audit (VI-C, VII-B.1) | The seed-200–239 result set is retained; its bitstream replay script is not included. | `results/v34_closed_loop_bitstream_seed200_239/` |
 | Disjoint closed-loop evaluation (VI-D, VII-B.2) | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
-| Stopped-regret and radius-sensitivity audit (VI-E, VII-B.3) | Uses the trajectories from the disjoint closed-loop run; the stopped-regret post-processing script is not currently included. | Trajectory inputs: `results/route_b_v2_disjoint_closed_loop_seed300_339/trajectory_level_results.csv` |
+| Stopped-regret and radius-sensitivity audit (VI-E, VII-B.3) | The trajectory data are available; the stopped-regret post-processing script and derived tables are not included. | `results/route_b_v2_disjoint_closed_loop_seed300_339/trajectory_level_results.csv` |
+| Binary-risk selector development and factorial audit (VI-F, VII-C.1–3) | The held-out binary-risk arm is included in the selector experiment; the dedicated factorial-audit and binary-risk development scripts/results are not included. | Held-out selector records: `results/continuous_cost_selector_heldout/` |
 | Continuous excess-drift selector (VI-G) | `scripts/continuous_cost_selector_experiment.py` | `results/continuous_cost_selector_development/`; `results/continuous_cost_selector_heldout/` |
 | Mean-shift validation (VI-G, VII-D) | `scripts/continuous_cost_mean_shift_validation.py`; `scripts/continuous_cost_mean_shift_event_diagnostic.py` | `results/continuous_cost_mean_shift_independent_280_319/`; seed-level records in `results/mean_shift_update/` |
 | Independent pair-risk prediction validation (VI-H, VII-E) | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
 | Action-separation perturbation analysis | `scripts/path3_action_separation_feasibility.py` | `results/path3_action_separation/` |
 | Uniform interval certificate (Appendix C, Proposition III.10) | `scripts/proposition_III_10_interval_certificate.py` | `results/proposition_III_10_interval_certificate.json` |
-
-The repository also retains earlier capacity, decoder, and phase-boundary experiments under their original `experiment07*` names. They are supporting research records and are not used as substitutes for the paper's later independent validation studies.
 
 ## Reproduction
 
