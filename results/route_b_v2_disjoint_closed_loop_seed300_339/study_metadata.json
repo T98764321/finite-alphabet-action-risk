@@ -10,9 +10,9 @@
   "horizon": 100,
   "scenarios": {
     "none": [
-      0.0,
-      0.0,
-      0.0
+      0,
+      0,
+      0
     ],
     "mild_progressive": [
       0.05,
@@ -36,13 +36,13 @@
   "offered_bits_per_block": 8,
   "sigma_y": 0.005,
   "source_law": "iid uniform on {0,1,2,3} at each time and coordinate",
-  "initial_state_law": "A2 source-conditioned sampler applied to the first source block; support lies in V34 semantic regions",
+  "initial_state_law": "Source-conditioned sampler applied to the first source block; support lies in the prescribed semantic regions",
   "source_semantics": "exogenous task labels at each time; not inferred from the current state after t=0",
   "plant": "y_next = actions[decoded] - B @ y + xi",
   "layered_channel": "one shared erasure uniform per packet and time block, matching the operational V2 block channel",
   "flat_channel": "one packet with q_flat equal to the layered expected erased-bit fraction",
   "paired_randomness": "same source blocks, initial states, packet uniforms and plant noise across layered and flat arms",
   "inference_unit": "seed/codebook cluster; symbols and time steps are not independent replicates",
-  "theorem_scope": "The V34 region/action-separation theorem is not applied after t=0; trajectory metrics are measured directly",
+  "theorem_scope": "The region/action-separation result is used for the initial-state construction; trajectory metrics after initialization are measured directly.",
   "max_abs_costate_identity_residual": 1.5870682545937598e-10
 }
