@@ -6,9 +6,8 @@ Fresh independent seed/codebook clusters 240--279. Reproduces the documented
 selector. For each source block, computes exact packet-law predictions before
 sampling packet outcomes, then estimates realized pair risk and realized
 one-step Lyapunov excess drift using independent packet/state/noise replays.
-
-This is a prescribed-source-law, one-step validation. It is not a closed-loop
-stability experiment and does not establish trajectory-level LQR guarantees.
+The study evaluates one-step prediction under the prescribed source-conditioned
+sampling law; trajectory-level performance is measured separately.
 """
 from __future__ import annotations
 import argparse, json, math
