@@ -275,10 +275,6 @@ audit = {
     "global_simultaneous_predictive_lower_bound": global_bound,
     "global_simultaneous_epsilon_boundary": global_epsilon,
     "global_simultaneous_coverage_lower_bound": 5.0 / 6.0,
-    "theorem_scope": (
-        "Predictive lower bound for the future seed's block-level empirical "
-        "qL statistic, conditional on exchangeability of complete seed blocks."
-    ),
     "scope": (
         "Predictive lower bound for the future seed's block-level empirical qL "
         "statistic, conditional on exchangeability of complete seed blocks; "
