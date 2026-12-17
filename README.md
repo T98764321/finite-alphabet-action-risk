@@ -4,10 +4,9 @@ This repository contains selected source code, experiment protocols, and numeric
 
 ## Paper
 
-Tian Zhang and Zhirong Su, *Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures*, arXiv:2612.26515 (2026).
+Tian Zhang and Zhirong Su, *Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures*, arXiv:2612.26515v1 [cs.IT], cross-listed to Systems and Control (eess.SY), 2026.
 
 - [arXiv abstract and version record](https://arxiv.org/abs/2612.26515)
-- [Source code and experiment materials](https://github.com/T98764321/finite-alphabet-action-risk)
 
 ## Repository overview
 
@@ -17,7 +16,7 @@ The repository is organized around the following experimental components.
 
 | Experimental component | Main code | Included results |
 |---|---|---|
-| Nested codebooks, packet erasures, and capacity audits | `scripts/experiment07A*`–`scripts/experiment07I*` | Selected phase, decoder, and audit tables under `results/` |
+| Nested codebooks, packet erasures, fallback, and capacity audits | `scripts/experiment07*.py` | Selected phase, decoder, and audit tables under `results/` |
 | Matched-rate operational packet-erasure experiment | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py` | Independent seed 20–39 replication |
 | Bitstream fallback evaluation | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | the bitstream fallback result set under `results/` |
 | Disjoint closed-loop comparison | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
