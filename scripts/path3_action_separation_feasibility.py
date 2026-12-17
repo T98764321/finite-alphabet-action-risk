@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import argparse
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-ROOT = Path("/home/tianzhang/semantic_control_research")
-OUT = ROOT / "results/path3_action_separation"
-OUT.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(
+    description="Generate the deterministic local action-separation certificate."
+)
+parser.add_argument(
+    "--outdir", type=Path,
+    default=ROOT / "results/path3_action_separation_reproduction",
+    help="New output directory; existing directories are not overwritten."
+)
+args = parser.parse_args()
+OUT = args.outdir.expanduser()
+if not OUT.is_absolute():
+    OUT = ROOT / OUT
+OUT = OUT.resolve()
+OUT.mkdir(parents=True, exist_ok=False)
 
 # ------------------------------------------------------------
 # Baseline construction values from the current paper
@@ -141,7 +154,7 @@ certificate = {
     "interpretation": (
         "Deterministic local robustness certificate for the stated "
         "operator, center, and radius perturbation neighborhood. "
-        "This is not a probabilistic noise guarantee."
+        "The certificate applies to the stated operator, center, and radius perturbation neighborhood."
     ),
 }
 
