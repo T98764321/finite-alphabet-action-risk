@@ -153,8 +153,7 @@ certificate = {
     "all_checks_pass": all(all_checks.values()),
     "interpretation": (
         "Deterministic local robustness certificate for the stated "
-        "operator, center, and radius perturbation neighborhood. "
-        "The certificate applies to the stated operator, center, and radius perturbation neighborhood."
+        "operator, center, and radius perturbation neighborhood."
     ),
 }
 
