@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 import argparse
-import argparse
 from pathlib import Path
 import json
 import numpy as np
