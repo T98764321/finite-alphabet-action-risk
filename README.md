@@ -35,7 +35,7 @@ Four quantities are kept distinct throughout the experiments:
 - **Source–action pair score** is the risk objective used to evaluate encoder–decoder paths.
 - **Cumulative LQR cost** measures trajectory-level closed-loop performance.
 
-The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. For the $N=48$ baseline reported in Table IV, the flat code has lower reconstruction distortion in all four tested erasure settings. Its Lyapunov-event rate is also lower in the first three settings; under base-loss stress, the layered code has the lower event rate despite its higher distortion. The paper reports paired seed-level contrasts for these operating conditions.
+The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. Table IV reports reconstruction distortion and Lyapunov-event rate across four erasure settings for the $N=48$ baseline. These metrics show a trade-off that depends on the erasure profile; the comparison should not be read as uniform dominance of one codebook on both measures.
 
 The independent pair-risk validation uses 40 seed/codebook clusters, block lengths (N\in\{24,48,96\}), three erasure scenarios, 50 source blocks per cluster-condition, and 20 packet/state/noise replays per block. Predicted pair risk closely tracks both the realized pair score and the realized one-step physical excess drift. The seed/codebook cluster is the inference unit.
 
