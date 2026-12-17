@@ -55,9 +55,11 @@ The paper's Table IV uses the baseline configuration at $N=48$, 100 blocks per s
 
 The paper's 40-cluster prediction validation is stored under `results/action_risk_predictive_validation/`. In particular, `calibration_summary.csv` compares mean predicted pair risk with realized pair risk and realized physical excess drift. `pooled_calibration.csv` reports pooled seed-cluster residuals and intervals. These are the results relevant to the paper's predictive validation.
 
-### Deterministic event-margin diagnostic
+### Mean-shift aggregate calibration file
 
-The separate file `results/mean_shift_update/calibration_summary.csv` belongs to the mean-shift event diagnostic. Its protocol records only 0/1 event-probability values on the 48 tested shift/class/action combinations. The resulting zero Brier scores describe deterministic event separation on that finite grid; they are not evidence of non-degenerate probabilistic calibration. The file is retained as an audit artifact and should not be substituted for the 40-cluster pair-risk validation above.
+The provenance of `results/mean_shift_update/calibration_summary.csv` is not established by the scripts included in this release. Its 135 aggregate rows report identical `mean_predicted_risk` and `observed_event_rate`, with zero calibration bias and zero Brier score throughout. These values should not be interpreted as independent probabilistic-calibration evidence. The file is retained unchanged as an archival result, separate from the 40-cluster pair-risk prediction validation above.
+
+The script `scripts/continuous_cost_mean_shift_event_diagnostic.py` produces a different file, `event_margin_diagnostic.csv`, with 48 source-class/action combinations across the three mean-shift levels. That diagnostic reports event rates and event-margin quantiles; it is not the source of the aggregate calibration CSV.
 
 ### Predictive phase analysis inputs
 
