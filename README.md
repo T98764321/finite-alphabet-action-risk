@@ -36,7 +36,7 @@ Four quantities are kept distinct throughout the experiments:
 
 The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. In Table IV, the flat arm has lower reconstruction distortion in all four erasure settings. Its Lyapunov-event rate is also lower in the first three settings, while the layered arm has the lower event rate under base-loss stress despite its higher distortion. The two measures therefore favor different designs depending on the erasure profile.
 
-The independent pair-risk validation uses 40 seed/codebook clusters, block lengths (N\in\{24,48,96\}), three erasure scenarios, 50 source blocks per cluster-condition, and 20 packet/state/noise replays per block. Predicted pair risk closely tracks both the realized pair score and the realized one-step physical excess drift. The seed/codebook cluster is the inference unit.
+The independent pair-risk validation uses 40 seed/codebook clusters, block lengths $N\in\{24,48,96\}$, three erasure scenarios, 50 source blocks per cluster-condition, and 20 packet/state/noise replays per block. Predicted pair risk closely tracks both the realized pair score and the realized one-step physical excess drift. The seed/codebook cluster is the inference unit.
 
 The bitstream fallback audit evaluates P0, P1, and P2 through their actual message encoders and decoders. The disjoint closed-loop study compares the layered operational code with a matched-rate flat code over 40 paired seed clusters and a horizon of 100 steps. Source labels are exogenous in this study, and trajectory-level LQR cost is reported separately from semantic distortion and step-level event rate.
 
