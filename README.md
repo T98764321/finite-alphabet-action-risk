@@ -34,7 +34,7 @@ The experiments report distinct quantities that should not be conflated:
 - The source–action pair score evaluates the corresponding paired prediction or selection task.
 - Cumulative LQR cost measures closed-loop control performance.
 
-In the V61 matched-rate comparison, the layered code has higher reconstruction distortion than the equal-rate flat code in each of the four reported erasure settings. The event-rate comparison is setting-dependent: the layered code has a lower event rate under base-loss stress, but a higher event rate in the other three matched-rate settings. The disjoint closed-loop study is a separate evaluation: it reports higher semantic distortion for the layered code throughout its tested grid, while the event-rate and cumulative-cost ordering depends on the erasure regime. These results do not support a blanket claim that the layered mechanism improves reconstruction and control performance over the flat baseline.
+The historical V61 matched-rate comparison found higher reconstruction distortion for the layered code than for the equal-rate flat code in all four tested erasure settings. Its event rate was lower under base-loss stress and higher in the other three settings. In the disjoint closed-loop evaluation, the layered code had higher semantic distortion across the tested grid, while event rate and cumulative LQR cost varied with the erasure regime.
 
 ## Data organization and evaluation roles
 
@@ -64,7 +64,7 @@ The additional tables committed in `results/mean_shift_update/` extend the corre
 - `paired_cluster_bootstrap.csv` contains the paired seed-cluster bootstrap comparisons.
 - `calibration_summary.csv` records the separate event-risk diagnostic for the event `V(Y_next) > 0.7 V(Y) + 0.15`.
 
-For this event definition and operating grid, the 48 source-class/action/shift combinations had empirical Monte Carlo event frequencies of 0 or 1, with no sampled margins within `1e-3` of the threshold. The zero Brier scores reflect this empirical separation; they are not a non-degenerate probability-calibration result. The event-margin diagnostic script produces margin quantiles, whereas `calibration_summary.csv` is the archived summary from the separate calibration run. The mean-shift experiment protocol and main findings remain documented in `results/continuous_cost_mean_shift_independent_280_319/`.
+For this event definition and operating grid, all 48 source-class/action/shift combinations had empirical Monte Carlo event frequencies of either 0 or 1, producing zero Brier scores. The event-margin diagnostic script reports margin quantiles, while `calibration_summary.csv` contains the archived calibration summary. The mean-shift experiment protocol and results are documented in `results/continuous_cost_mean_shift_independent_280_319/`.
 
 ## Reproducibility
 
