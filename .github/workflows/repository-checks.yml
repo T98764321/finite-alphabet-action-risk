@@ -1,0 +1,42 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile Python sources
+        run: python -m compileall -q scripts experiments
+      - name: Validate result metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("results").rglob("*.json"))
+          for path in files:
+              with path.open(encoding="utf-8") as stream:
+                  json.load(stream)
+          print(f"Validated {len(files)} JSON files.")
+          PY
+      - name: Check command-line entry points
+        run: |
+          python scripts/run_action_risk_predictive_validation.py --help >/dev/null
+          python scripts/continuous_cost_mean_shift_validation.py --help >/dev/null
+          python scripts/path1_phase_transition.py --help >/dev/null
+          python scripts/seed_block_predictive_calibration.py --help >/dev/null
+          python scripts/finalize_seed_block_phase_figures.py --help >/dev/null
+          python scripts/path3_action_separation_feasibility.py --help >/dev/null
