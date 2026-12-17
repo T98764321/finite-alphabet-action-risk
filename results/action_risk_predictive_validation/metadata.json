@@ -13,9 +13,9 @@
   ],
   "scenarios": {
     "none": [
-      0.0,
-      0.0,
-      0.0
+      0,
+      0,
+      0
     ],
     "mild_progressive": [
       0.05,
@@ -41,31 +41,31 @@
   "physical_validation": "sample state uniformly from source-conditioned balls and Gaussian noise; compare realized Delta V under applied action to correct-action Delta V on the same state/noise draw",
   "inference_unit": "seed/codebook cluster",
   "bootstrap_replicates": 4000,
-  "scope": "prescribed-source-law one-step validation; not a closed-loop stability guarantee",
+  "scope": "Prescribed-source-law one-step prediction validation; closed-loop trajectory performance is evaluated separately.",
   "risk_matrix": [
     [
-      0.0,
+      0,
       0.42959261472768967,
       0.2872088976615924,
       0.2872088976615925
     ],
     [
       0.42610815850426953,
-      0.0,
+      0,
       1.1411674427818415,
       1.1411674427818417
     ],
     [
       0.2848793258845893,
       1.1423223272282585,
-      0.0,
+      0,
       0.7163260604763838
     ],
     [
       0.28487932588458925,
       1.1423223272282585,
       0.7163260604763839,
-      0.0
+      0
     ]
   ]
 }
