@@ -1,6 +1,12 @@
 # Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures
 
-This repository contains the selected experiment code and numerical evidence supporting the current Route B manuscript revision V66. The manuscript source and compiled PDF are maintained separately from this curated computational repository.
+This repository contains selected experiment code and numerical evidence accompanying the paper, now publicly available on arXiv as [arXiv:2612.26515](https://arxiv.org/abs/2612.26515) ([HTML version](https://arxiv.org/html/2612.26515v1)). The manuscript source and compiled PDF are maintained separately from this curated computational repository.
+
+## Paper
+
+- **Title:** Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures
+- **arXiv:** [2612.26515](https://arxiv.org/abs/2612.26515)
+- **HTML:** [arXiv:2612.26515v1](https://arxiv.org/html/2612.26515v1)
 
 ## Repository scope
 
@@ -8,7 +14,7 @@ The release is organized around the following experimental components:
 
 | Component | Main code | Evidence |
 |---|---|---|
-| Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`experiment07G2` | Selected audit and phase tables under `results/` |
+| Nested finite-alphabet codebook and channel audits | `scripts/experiment07A`–`scripts/experiment07G2` | Selected audit and phase tables under `results/` |
 | Joint capacity-control recovery and decoder audits | `scripts/experiment07H*`, `scripts/experiment07I*` | Decoder, calibration, and phase-audit tables under `results/` |
 | Matched-rate packet-erasure evaluation | `experiments/operational_packet_erasure/` | Main seed-0–19 data under `operational_packet_erasure_results/`; independent replications under the corresponding seed-range directories |
 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
