@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import argparse
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-ROOT = Path("/home/tianzhang/semantic_control_research")
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(
+    description="Finalize phase figures from 07H/07I inputs and seed-block calibration outputs."
+)
+parser.add_argument("--input-07h", type=Path, required=True,
+                    help="Path to joint_capacity_control_seed_results.csv")
+parser.add_argument("--input-07i", type=Path, required=True,
+                    help="Path to noise_threshold_seed_results.csv")
+parser.add_argument("--calibration-dir", type=Path, required=True,
+                    help="Directory containing grid_predictive_bounds.csv, seed_block_metrics.csv, and global_seed_minima.csv")
+parser.add_argument(
+    "--outdir", type=Path,
+    default=ROOT / "results/seed_block_phase_figures_reproduction",
+    help="New output directory; existing directories are not overwritten."
+)
+args = parser.parse_args()
+def resolve_path(path):
+    path = path.expanduser()
+    return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
 
-H_FILE = ROOT / (
-    "results/experiment07H_joint_capacity_control_recovery01/"
-    "joint_capacity_control_seed_results.csv"
-)
-I_FILE = ROOT / (
-    "results/experiment07I_lyapunov_noise_threshold/"
-    "noise_threshold_seed_results.csv"
-)
-CAL_DIR = ROOT / "results/seed_block_predictive_calibration"
+H_FILE = resolve_path(args.input_07h)
+I_FILE = resolve_path(args.input_07i)
+CAL_DIR = resolve_path(args.calibration_dir)
 GRID_FILE = CAL_DIR / "grid_predictive_bounds.csv"
 BLOCK_FILE = CAL_DIR / "seed_block_metrics.csv"
 GLOBAL_FILE = CAL_DIR / "global_seed_minima.csv"
-
-OUT = ROOT / "results/seed_block_phase_figures"
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = resolve_path(args.outdir)
+OUT.mkdir(parents=True, exist_ok=False)
 
 # ------------------------------------------------------------
 # 1. Load inputs
