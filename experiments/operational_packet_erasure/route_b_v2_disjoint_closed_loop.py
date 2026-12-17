@@ -343,7 +343,7 @@ def main():
         'flat_channel':'one packet with q_flat equal to the layered expected erased-bit fraction',
         'paired_randomness':'same source blocks, initial states, packet uniforms and plant noise across layered and flat arms',
         'inference_unit':'seed/codebook cluster; symbols and time steps are not independent replicates',
-        'theorem_scope':'The region/action-separation conditions are checked at initialization; trajectory metrics are measured directly',
+        'theorem_scope':'The post-initial trajectory is evaluated directly, without imposing the region/action-separation identity',
         'max_abs_costate_identity_residual':max(abs(r['identity_residual']) for r in all_costate),
     }
     (out/'study_metadata.json').write_text(json.dumps(meta,indent=2))
