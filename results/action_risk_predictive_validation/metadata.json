@@ -41,7 +41,7 @@
   "physical_validation": "sample state uniformly from source-conditioned balls and Gaussian noise; compare realized Delta V under applied action to correct-action Delta V on the same state/noise draw",
   "inference_unit": "seed/codebook cluster",
   "bootstrap_replicates": 4000,
-  "scope": "Prescribed-source-law one-step prediction validation; closed-loop trajectory performance is evaluated separately.",
+  "scope": "Prescribed-source-law one-step validation of pair-risk predictions against realized pair score and physical excess drift.",
   "risk_matrix": [
     [
       0,
