@@ -547,7 +547,7 @@ def main():
             "breakdown": "first tested sigma with E_G_count>0 and E_L_given_EG_count<E_G_count",
             "undefined": "E_G_count=0; not classified as success or breakdown",
             "no_breakdown": "no qG<1 observed on this finite tested grid",
-            "interpretation": "empirical finite-sample threshold, not a universal theorem",
+            "interpretation": "empirical finite-sample threshold under the specified sampling design",
         },
         "raw_count_audit": {
             "EG_zero_cells": eg_zero,
@@ -574,8 +574,8 @@ def main():
         },
         "noise_seed_audits": noise_audits,
         "limitations": [
-            "The state distribution is the 07G2 within-region sampling design, not a worst-case state-space proof.",
-            "The Gaussian perturbation is a y-space control-noise stress test, not a packet-erasure model.",
+            "The state distribution follows the 07G2 within-region sampling design.",
+            "The Gaussian perturbation is a y-space control-noise stress test.",
             "Five seeds provide limited seed-level uncertainty resolution.",
             "The 125 erasure triples are repeated conditions within each seed, not independent replicates.",
             "The first observed breakdown is restricted to the finite tested sigma grid.",
