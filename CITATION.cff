@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the code or experiment materials, please cite the accompanying paper."
+title: "Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures"
+authors:
+  - family-names: Zhang
+    given-names: Tian
+  - family-names: Su
+    given-names: Zhirong
+type: software
+url: "https://github.com/T98764321/finite-alphabet-action-risk"
+repository-code: "https://github.com/T98764321/finite-alphabet-action-risk"
+preferred-citation:
+  type: article
+  title: "Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures"
+  authors:
+    - family-names: Zhang
+      given-names: Tian
+    - family-names: Su
+      given-names: Zhirong
+  year: 2026
+  journal: "arXiv"
+  number: "arXiv:2612.26515"
+  url: "https://arxiv.org/abs/2612.26515"
