@@ -219,7 +219,7 @@ def main():
       'source_law':'iid Uniform{0,1,2,3}',
       'physical_validation':'sample state uniformly from source-conditioned balls and Gaussian noise; compare realized Delta V under applied action to correct-action Delta V on the same state/noise draw',
       'inference_unit':'seed/codebook cluster','bootstrap_replicates':args.bootstrap,
-      'scope':'prescribed-source-law one-step validation; not a closed-loop stability guarantee',
+      'scope':'prescribed-source-law one-step prediction validation; trajectory-level performance is assessed in the separate closed-loop study',
       'risk_matrix':L.tolist()}
     (args.out/'metadata.json').write_text(json.dumps(meta,indent=2))
     print(json.dumps(meta,indent=2)); print(pd.DataFrame(summaries).to_string(index=False))
