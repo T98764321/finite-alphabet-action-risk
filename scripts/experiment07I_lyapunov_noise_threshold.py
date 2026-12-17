@@ -575,7 +575,7 @@ def main():
         "noise_seed_audits": noise_audits,
         "limitations": [
             "The state distribution follows the 07G2 within-region sampling design.",
-            "The Gaussian perturbation is a y-space control-noise stress test.",
+            "The Gaussian perturbation models y-space control noise; packet erasures are evaluated in separate experiments.",
             "Five seeds provide limited seed-level uncertainty resolution.",
             "The 125 erasure triples are repeated conditions within each seed, not independent replicates.",
             "The first observed breakdown is restricted to the finite tested sigma grid.",
