@@ -19,7 +19,7 @@ The repository is organized around the following experimental components.
 |---|---|---|
 | Nested codebooks, packet erasures, and capacity audits | `scripts/experiment07A*`–`scripts/experiment07I*` | Selected phase, decoder, and audit tables under `results/` |
 | Matched-rate operational packet-erasure experiment | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py` | Independent seed 20–39 replication |
-| Bitstream fallback evaluation | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | `results/v34_closed_loop_bitstream_seed200_239/` |
+| Bitstream fallback evaluation | `scripts/experiment07D_nearest_base_fallback.py` and related codec code | the bitstream fallback result set under `results/` |
 | Disjoint closed-loop comparison | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py` | `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | Pair-risk prediction validation | `scripts/run_action_risk_predictive_validation.py` | `results/action_risk_predictive_validation/` |
 | Continuous-cost selector development and held-out evaluation | `scripts/continuous_cost_selector_experiment.py` | `results/continuous_cost_selector_development/` and `results/continuous_cost_selector_heldout/` |
@@ -35,7 +35,7 @@ Four quantities are kept distinct throughout the experiments:
 - **Source–action pair score** is the risk objective used to evaluate encoder–decoder paths.
 - **Cumulative LQR cost** measures trajectory-level closed-loop performance.
 
-The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. For the (N=48) baseline reported in Table IV, the flat code has lower reconstruction distortion in all four tested erasure settings. Its Lyapunov-event rate is also lower in the first three settings; under base-loss stress, the layered code has the lower event rate despite its higher distortion. The paper reports paired seed-level contrasts for these operating conditions.
+The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. For the $N=48$ baseline reported in Table IV, the flat code has lower reconstruction distortion in all four tested erasure settings. Its Lyapunov-event rate is also lower in the first three settings; under base-loss stress, the layered code has the lower event rate despite its higher distortion. The paper reports paired seed-level contrasts for these operating conditions.
 
 The independent pair-risk validation uses 40 seed/codebook clusters, block lengths (N\in\{24,48,96\}), three erasure scenarios, 50 source blocks per cluster-condition, and 20 packet/state/noise replays per block. Predicted pair risk closely tracks both the realized pair score and the realized one-step physical excess drift. The seed/codebook cluster is the inference unit.
 
@@ -49,7 +49,7 @@ The `results/` directory contains selected seed-level, trajectory-level, calibra
 
 ### Matched-rate source data
 
-The paper's Table IV uses the baseline configuration at (N=48), 100 blocks per seed, zero control noise, fallback action 0, and 20 seed/codebook clusters (seeds 0–19). The row-level CSV for those 20 clusters is not included in this repository. The available file under `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` is an independent seed 20–39 replication; it is not the row-level source of Table IV.
+The paper's Table IV uses the baseline configuration at $N=48$, 100 blocks per seed, zero control noise, fallback action 0, and 20 seed/codebook clusters (seeds 0–19). The row-level CSV for those 20 clusters is not included in this repository. The available file under `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` is an independent seed 20–39 replication; it is not the row-level source of Table IV.
 
 ### Pair-risk prediction validation
 
