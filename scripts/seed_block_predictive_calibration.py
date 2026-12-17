@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import argparse
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/home/tianzhang/semantic_control_research")
-SOURCE = ROOT / (
-    "results/experiment07I_lyapunov_noise_threshold/"
-    "noise_threshold_seed_results.csv"
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(
+    description="Build seed-block predictive bounds from the upstream 07I seed-level CSV."
 )
-OUT = ROOT / "results/seed_block_predictive_calibration"
-OUT.mkdir(parents=True, exist_ok=True)
+parser.add_argument("--input-07i", type=Path, required=True,
+                    help="Path to noise_threshold_seed_results.csv")
+parser.add_argument(
+    "--outdir", type=Path,
+    default=ROOT / "results/seed_block_predictive_calibration_reproduction",
+    help="New output directory; existing directories are not overwritten."
+)
+args = parser.parse_args()
+SOURCE = args.input_07i.expanduser().resolve()
+OUT = args.outdir.expanduser()
+if not OUT.is_absolute():
+    OUT = ROOT / OUT
+OUT = OUT.resolve()
+OUT.mkdir(parents=True, exist_ok=False)
 
 # ------------------------------------------------------------
 # 1. Load and validate the actual 07I schema
@@ -239,7 +251,7 @@ survival.to_csv(OUT / "phase_region_survival.csv", index=False)
 # ------------------------------------------------------------
 
 audit = {
-    "source": str(SOURCE),
+    "source": SOURCE.name,
     "raw_rows": int(len(df)),
     "seed_blocks": int(len(blocks)),
     "seeds": sorted(int(x) for x in observed_seeds),
@@ -267,11 +279,11 @@ audit = {
         "Predictive lower bound for the future seed's block-level empirical "
         "qL statistic, conditional on exchangeability of complete seed blocks."
     ),
-    "not_claimed": [
-        "not a confidence lower bound for latent population qL",
-        "not a high-probability lower bound for the latent conditional probability",
-        "not a distribution-free Fano converse certification",
-    ],
+    "scope": (
+        "Predictive lower bound for the future seed's block-level empirical qL "
+        "statistic, conditional on exchangeability of complete seed blocks; "
+        "it does not bound latent population conditional qL."
+    ),
     "estimand": (
         "Within each seed, sum event counts across the 125 erasure conditions, "
         "then compute eta=EH/ES, qG=EL_EG/EG, and qL=(1-eta)*qG."
@@ -311,5 +323,4 @@ print()
 print("OUTPUT:", OUT)
 print()
 print("IMPORTANT:")
-print("These are predictive bounds for future seed-block empirical statistics.")
-print("They are NOT confidence bounds for latent population conditional qL.")
+print("The bound applies to future seed-block empirical statistics under the stated exchangeability condition.")
