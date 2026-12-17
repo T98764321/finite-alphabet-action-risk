@@ -1,5 +1,5 @@
 {
-  "study": "V34 independent fresh-seed paired closed-loop replication with large-block extension",
+  "study": "Independent fresh-seed paired closed-loop bitstream fallback replication with large-block extension",
   "seed_start": 200,
   "seed_count": 40,
   "seeds": [
@@ -14,7 +14,7 @@
     48,
     96
   ],
-  "large_block_allocation_note": "N=24,48,96 use the fixed (16,4,4) eight-bit nested-codebook allocation specified for the V34 large-block risk-aware study; P0/P1/P2 fallback semantics are retained for the paired closed-loop comparison.",
+  "large_block_allocation_note": "N=24,48,96 use the fixed (16,4,4) eight-bit nested-codebook allocation for the large-block risk-aware study; P0/P1/P2 fallback semantics are retained for the paired closed-loop comparison.",
   "horizon": 100,
   "erasure_levels": [
     0.05,
@@ -59,7 +59,7 @@
     ]
   },
   "source_law": "iid uniform on {0,1,2,3} at each time and coordinate",
-  "initial_state_law": "V34 source-conditioned region sampler using the first source block",
+  "initial_state_law": "Source-conditioned region sampler using the first source block",
   "protocols": {
     "P0": "zero-fallback",
     "P1": "nearest-Base-fallback",
