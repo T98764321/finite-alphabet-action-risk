@@ -1,7 +1,7 @@
 {
-  "project": "/home/tianzhang/semantic_control_research",
-  "input_07H": "/home/tianzhang/semantic_control_research/results/experiment07H_joint_capacity_control_recovery01/joint_capacity_control_seed_results.csv",
-  "input_07I": "/home/tianzhang/semantic_control_research/results/experiment07I_lyapunov_noise_threshold/noise_threshold_seed_results.csv",
+  "project": "repository root",
+  "input_07H": "joint_capacity_control_seed_results.csv",
+  "input_07I": "noise_threshold_seed_results.csv",
   "rows_07H": 26250,
   "rows_07I": 91875,
   "rows_matched": 91875,
@@ -27,7 +27,7 @@
     "E2-4x"
   ],
   "sigma_grid": [
-    0.0,
+    0,
     0.005,
     0.01,
     0.02,
@@ -39,12 +39,12 @@
     "07I_noise_specific_counts"
   ],
   "qG_min": 0.8872274143302181,
-  "qG_max": 1.0,
+  "qG_max": 1,
   "eta_min": 0.2345679012345679,
   "eta_max": 0.8797969543147208,
   "strict_nonvacuity_condition": "epsilon < 3*qL/4",
   "inference_unit": "seed-level means after within-seed erasure averaging",
   "interval": "two-sided Student-t 95% descriptive interval across seeds",
-  "warning": "These intervals are not distribution-free conditional-risk guarantees.",
-  "noise_specific_eta": true
+  "noise_specific_eta": true,
+  "input_source_note": "Upstream 07H/07I seed-level CSV inputs are required and are not included in this curated repository release."
 }
