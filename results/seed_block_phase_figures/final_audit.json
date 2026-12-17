@@ -5,7 +5,7 @@
   "07H_baseline_rows": 26250,
   "matched_rows": 26250,
   "matched_noise_levels": [
-    0.0,
+    0,
     0.005
   ],
   "07I_baseline_noise_levels_without_07H_match": [],
@@ -65,28 +65,28 @@
       "epsilon_target": 0.01,
       "passing_grid_cells": 147,
       "total_grid_cells": 147,
-      "passing_fraction": 1.0,
+      "passing_fraction": 1,
       "global_simultaneous_pass": true
     },
     {
       "epsilon_target": 0.025,
       "passing_grid_cells": 147,
       "total_grid_cells": 147,
-      "passing_fraction": 1.0,
+      "passing_fraction": 1,
       "global_simultaneous_pass": true
     },
     {
       "epsilon_target": 0.05,
       "passing_grid_cells": 147,
       "total_grid_cells": 147,
-      "passing_fraction": 1.0,
+      "passing_fraction": 1,
       "global_simultaneous_pass": true
     },
     {
       "epsilon_target": 0.1,
       "passing_grid_cells": 147,
       "total_grid_cells": 147,
-      "passing_fraction": 1.0,
+      "passing_fraction": 1,
       "global_simultaneous_pass": true
     },
     {
@@ -97,5 +97,5 @@
       "global_simultaneous_pass": false
     }
   ],
-  "interpretation": "The 5/6 statement is a predictive coverage guarantee for the future complete seed-block empirical statistic, conditional on exchangeability of complete seed vectors. It is not a confidence bound for latent population conditional risk."
+  "interpretation": "The 5/6 statement is a predictive coverage guarantee for the future complete seed-block empirical statistic, conditional on exchangeability of complete seed vectors."
 }
