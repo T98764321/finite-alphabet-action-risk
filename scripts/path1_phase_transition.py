@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import argparse
 from pathlib import Path
 import json
 import re
@@ -9,11 +10,27 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import t as student_t
 
-ROOT = Path("/home/tianzhang/semantic_control_research")
-H_FILE = ROOT / "results/experiment07H_joint_capacity_control_recovery01/joint_capacity_control_seed_results.csv"
-I_FILE = ROOT / "results/experiment07I_lyapunov_noise_threshold/noise_threshold_seed_results.csv"
-OUT = ROOT / "results/path1_phase_transition"
-OUT.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(
+    description="Build phase-transition summaries from the upstream 07H/07I seed-level CSV files."
+)
+parser.add_argument("--input-07h", type=Path, required=True,
+                    help="Path to joint_capacity_control_seed_results.csv")
+parser.add_argument("--input-07i", type=Path, required=True,
+                    help="Path to noise_threshold_seed_results.csv")
+parser.add_argument(
+    "--outdir", type=Path,
+    default=ROOT / "results/path1_phase_transition_reproduction",
+    help="New output directory; existing directories are not overwritten."
+)
+args = parser.parse_args()
+H_FILE = args.input_07h.expanduser().resolve()
+I_FILE = args.input_07i.expanduser().resolve()
+OUT = args.outdir.expanduser()
+if not OUT.is_absolute():
+    OUT = ROOT / OUT
+OUT = OUT.resolve()
+OUT.mkdir(parents=True, exist_ok=False)
 
 ALPHA = 0.05
 
@@ -305,9 +322,9 @@ fig.savefig(OUT / "phase_transition_protocol_facets.pdf",
 plt.close(fig)
 
 audit = {
-    "project": str(ROOT),
-    "input_07H": str(H_FILE),
-    "input_07I": str(I_FILE),
+    "project": "repository root",
+    "input_07H": H_FILE.name,
+    "input_07I": I_FILE.name,
     "rows_07H": int(len(h)),
     "rows_07I": int(len(i)),
     "rows_matched": int(len(i)),
@@ -322,10 +339,7 @@ audit = {
     "eta_max": float(i["eta_emp"].max()),
     "strict_nonvacuity_condition": "epsilon < 3*qL/4",
     "inference_unit": "seed-level means after within-seed erasure averaging",
-    "interval": "two-sided Student-t 95% descriptive interval across seeds",
-    "warning": (
-        "These intervals are not distribution-free conditional-risk guarantees."
-    ),
+    "interval_scope": "Descriptive two-sided Student-t 95% intervals across seed-level means.",
     "noise_specific_eta": bool(i_has_counts),
 }
 if not i_has_counts:
