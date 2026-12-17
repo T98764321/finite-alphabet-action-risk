@@ -4,7 +4,7 @@
 The layered arm uses the operational V2 encoder/decoder and block-level
 three-packet erasures. The flat arm is the matched-rate comparator from the
 same operational experiment. Semantic source blocks are exogenous inputs;
-only the initial state is sampled from the source-conditioned V34 regions.
+only the initial state is sampled from the source-conditioned four-region construction.
 No state-to-region feedback classifier is introduced.
 """
 from __future__ import annotations
@@ -111,7 +111,7 @@ def sample_states(labels, rng, centers):
 
 
 def region_labels(y, centers):
-    """Diagnostic membership in V34's four regions; -1 means outside their union."""
+    """Diagnostic membership in the four semantic regions; -1 means outside their union."""
     out = np.full(y.shape[0], -1, dtype=np.int8)
     norms = np.linalg.norm(y, axis=1)
     center = norms <= RHO + 1e-12
@@ -336,14 +336,14 @@ def main():
         'allocation':list(ALLOCATION),'d_child':D_CHILD,'d_grandchild':D_GRANDCHILD,
         'flat_codewords':FLAT_SIZE,'offered_bits_per_block':8,'sigma_y':SIGMA_Y,
         'source_law':'iid uniform on {0,1,2,3} at each time and coordinate',
-        'initial_state_law':'A2 source-conditioned sampler applied to the first source block; support lies in V34 semantic regions',
+        'initial_state_law':'A2 source-conditioned sampler applied to the first source block; support lies in the four semantic regions',
         'source_semantics':'exogenous task labels at each time; not inferred from the current state after t=0',
         'plant':'y_next = actions[decoded] - B @ y + xi',
         'layered_channel':'one shared erasure uniform per packet and time block, matching the operational V2 block channel',
         'flat_channel':'one packet with q_flat equal to the layered expected erased-bit fraction',
         'paired_randomness':'same source blocks, initial states, packet uniforms and plant noise across layered and flat arms',
         'inference_unit':'seed/codebook cluster; symbols and time steps are not independent replicates',
-        'theorem_scope':'The V34 region/action-separation theorem is not applied after t=0; trajectory metrics are measured directly',
+        'theorem_scope':'The region/action-separation conditions are checked at initialization; trajectory metrics are measured directly',
         'max_abs_costate_identity_residual':max(abs(r['identity_residual']) for r in all_costate),
     }
     (out/'study_metadata.json').write_text(json.dumps(meta,indent=2))
