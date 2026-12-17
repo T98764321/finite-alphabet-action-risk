@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import argparse
+import argparse
 from pathlib import Path
 import json
 import numpy as np
@@ -12,18 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(
     description="Finalize phase figures from 07H/07I inputs and seed-block calibration outputs."
 )
-parser.add_argument("--input-07h", type=Path, required=True,
-                    help="Path to joint_capacity_control_seed_results.csv")
-parser.add_argument("--input-07i", type=Path, required=True,
-                    help="Path to noise_threshold_seed_results.csv")
-parser.add_argument("--calibration-dir", type=Path, required=True,
-                    help="Directory containing grid_predictive_bounds.csv, seed_block_metrics.csv, and global_seed_minima.csv")
+parser.add_argument("--input-07h", type=Path, required=True)
+parser.add_argument("--input-07i", type=Path, required=True)
+parser.add_argument("--calibration-dir", type=Path, required=True)
 parser.add_argument(
     "--outdir", type=Path,
     default=ROOT / "results/seed_block_phase_figures_reproduction",
     help="New output directory; existing directories are not overwritten."
 )
 args = parser.parse_args()
+
 def resolve_path(path):
     path = path.expanduser()
     return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
