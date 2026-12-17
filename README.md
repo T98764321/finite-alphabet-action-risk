@@ -35,7 +35,7 @@ Four quantities are kept distinct throughout the experiments:
 - **Source–action pair score** is the risk objective used to evaluate encoder–decoder paths.
 - **Cumulative LQR cost** measures trajectory-level closed-loop performance.
 
-The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. Table IV reports reconstruction distortion and Lyapunov-event rate across four erasure settings for the $N=48$ baseline. These metrics show a trade-off that depends on the erasure profile; the comparison should not be read as uniform dominance of one codebook on both measures.
+The matched-rate experiment compares layered and flat codebooks at equal offered index-bit rates. In Table IV, the flat arm has lower reconstruction distortion in all four erasure settings. Its Lyapunov-event rate is also lower in the first three settings, while the layered arm has the lower event rate under base-loss stress despite its higher distortion. The two measures therefore favor different designs depending on the erasure profile.
 
 The independent pair-risk validation uses 40 seed/codebook clusters, block lengths (N\in\{24,48,96\}), three erasure scenarios, 50 source blocks per cluster-condition, and 20 packet/state/noise replays per block. Predicted pair risk closely tracks both the realized pair score and the realized one-step physical excess drift. The seed/codebook cluster is the inference unit.
 
@@ -61,7 +61,7 @@ The separate file `results/mean_shift_update/calibration_summary.csv` belongs to
 
 ### Predictive phase analysis inputs
 
-The phase-transition and seed-block predictive-calibration scripts use raw 07H/07I seed-level CSV files from the upstream experiment workspace. Those raw input files are not part of this curated release. The scripts accept their locations as command-line arguments; the derived summaries and audit files are included under `results/path1_phase_transition/` and `results/seed_block_phase_figures/`.
+The phase-transition and seed-block predictive-calibration scripts require the upstream 07H/07I seed-level CSV files, which are not included in this curated release. Their locations are supplied as command-line arguments. The final figure-assembly script also requires the intermediate CSV outputs produced by the seed-block calibration script; those intermediate inputs are not included. The published summaries and audit files are retained under `results/path1_phase_transition/` and `results/seed_block_phase_figures/`.
 
 The stopped-regret/costate audit reuses trajectories from the disjoint closed-loop evaluation. Existing result-directory names are retained to keep file references stable.
 
