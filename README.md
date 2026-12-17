@@ -27,6 +27,18 @@ Install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
+Reproduce the matched-rate packet-erasure experiment:
+
+```bash
+python experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py --outdir results/operational_packet_erasure_reproduction --seeds 20 --seed-start 20 --blocks 100 --N 12 24 48 96
+```
+
+Reproduce the disjoint closed-loop evaluation:
+
+```bash
+python experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py --seed-start 300 --seed-count 40 --horizon 100 --output-dir results/route_b_v2_disjoint_closed_loop_reproduction
+```
+
 Run the independent pair-risk prediction validation:
 
 ```bash
