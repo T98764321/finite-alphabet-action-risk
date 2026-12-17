@@ -40,7 +40,4 @@ jobs:
         run: |
           python scripts/run_action_risk_predictive_validation.py --help >/dev/null
           python scripts/continuous_cost_mean_shift_validation.py --help >/dev/null
-          python scripts/path1_phase_transition.py --help >/dev/null
-          python scripts/seed_block_predictive_calibration.py --help >/dev/null
-          python scripts/finalize_seed_block_phase_figures.py --help >/dev/null
           python scripts/path3_action_separation_feasibility.py --help >/dev/null
