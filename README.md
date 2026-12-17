@@ -63,7 +63,7 @@ The separate file `results/mean_shift_update/calibration_summary.csv` belongs to
 
 The phase-transition and seed-block predictive-calibration scripts use raw 07H/07I seed-level CSV files from the upstream experiment workspace. Those raw input files are not part of this curated release. The scripts accept their locations as command-line arguments; the derived summaries and audit files are included under `results/path1_phase_transition/` and `results/seed_block_phase_figures/`.
 
-The stopped-regret/costate audit reuses trajectories from the disjoint closed-loop evaluation. The result directories retain their established names so that existing file references remain stable.
+The stopped-regret/costate audit reuses trajectories from the disjoint closed-loop evaluation. Existing result-directory names are retained to keep file references stable.
 
 ## Reproduction
 
