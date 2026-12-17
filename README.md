@@ -86,7 +86,7 @@ The continuous-cost mean-shift validation can be rerun to a new output directory
 python scripts/continuous_cost_mean_shift_validation.py --outdir results/continuous_cost_mean_shift_reproduction
 ~~~
 
-The phase-transition and seed-block scripts require the upstream 07H/07I raw CSV inputs. Their command-line interfaces accept explicit input paths; the corresponding derived results are already included in the repository. Some earlier 07A–07I stages also depend on intermediate experiment outputs that are not included in this curated release, so those scripts are not all standalone reproduction commands.
+Some earlier 07A–07I stages also depend on intermediate experiment outputs that are not included in this curated release, so those scripts are not all standalone reproduction commands.
 
 ## Citation
 
