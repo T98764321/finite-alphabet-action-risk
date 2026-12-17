@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P0 audit: compare four decoders under the fixed V31 nominal risk matrix."""
+"""P0 audit: compare four decoders under the fixed nominal risk matrix."""
 
 import csv
 import itertools
@@ -29,7 +29,7 @@ TRAIN_FRACTION = 0.50
 SPLIT_SEED_OFFSET = 410000
 
 # Rows: true source symbol. Columns: decoded action.
-# Fixed V31 nominal continuous excess-drift matrix.
+# Fixed nominal continuous excess-drift matrix.
 RISK = np.array([
     [0.0,         0.429592615, 0.287208898, 0.287208898],
     [0.426108159, 0.0,         1.141167443, 1.141167443],
@@ -555,7 +555,7 @@ def main():
         "trials_per_seed": TRIALS_EXPECTED,
         "train_fraction": TRAIN_FRACTION,
         "erasure_probability_per_layer": Q_ERASURE,
-        "risk_matrix_source": "fixed V31 nominal continuous excess-drift matrix",
+        "risk_matrix_source": "fixed nominal continuous excess-drift matrix",
         "risk_matrix_row_source_column_action": RISK.tolist(),
         "risk_definition": "mean of L[true_source, decoded_action]",
         "decoders": list(DECODERS),
@@ -575,7 +575,7 @@ def main():
 
     print(f"\nWrote audit outputs to: {OUTPUT}")
     print("PASS: held-out evaluation completed.")
-    print("PASS: fixed V31 nominal risk used.")
+    print("PASS: fixed nominal risk matrix used.")
     print("PASS: old 07I output directory was not modified.")
 
 
