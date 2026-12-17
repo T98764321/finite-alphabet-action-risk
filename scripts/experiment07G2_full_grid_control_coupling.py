@@ -461,8 +461,7 @@ def main():
         },
         "seed_audits": seed_audits,
         "limitations": [
-            "The state distribution is an explicit within-region sampling design, "
-            "not a proof of uniform control-risk bounds over every state.",
+            "The state distribution follows the specified within-region sampling design.",
             "The Gaussian sigma sweep is a y-coordinate control-noise stress test; "
             "it is not a parameter inferred from 07F1/07F2.",
             "The three packet erasure probabilities are independently swept "
