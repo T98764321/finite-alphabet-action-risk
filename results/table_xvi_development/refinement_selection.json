@@ -1,0 +1,9 @@
+{
+  "selection_rule": "Among lambdas whose per-N mean risk gap and paired 95% CI upper bound are both <= 0.02 for N=24,48,96, select the one with minimum equally weighted mean D_rec.",
+  "feasible_lambdas": [
+    0.275,
+    0.3
+  ],
+  "selected_lambda": 0.275,
+  "selected_mean_D_rec": 0.6248732638888889
+}

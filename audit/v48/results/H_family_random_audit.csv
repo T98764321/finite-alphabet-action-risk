@@ -1,0 +1,8 @@
+spectral_radius,samples,nonpositive_count,nonsimple_count,separation_fail_count,lyapunov_fail_given_separation_count,joint_feasible_count,separation_feasible_fraction,joint_feasible_fraction,lyapunov_alignment_given_separation_fraction,gamma_center_external_fail_count,gamma_external_external_fail_count,gamma_exceptional_fail_count,gamma_correct_fail_count
+0.01,20000,0,0,0,0,20000,1.0,1.0,1.0,0,0,0,0
+0.05,20000,0,0,0,0,20000,1.0,1.0,1.0,0,0,0,0
+0.1,20000,0,0,0,2171,17829,1.0,0.89145,0.89145,0,2171,0,0
+0.25,20000,0,0,0,5766,14234,1.0,0.7117,0.7117,0,5766,0,0
+0.5,20000,0,0,0,6795,13205,1.0,0.66025,0.66025,0,6795,0,0
+1.0,20000,4111,0,926,4143,10820,0.74815,0.541,0.7231170219875693,139,4112,48,0
+1.5,20000,9221,0,724,1639,8416,0.50275,0.4208,0.8369965191447041,76,1617,31,0
