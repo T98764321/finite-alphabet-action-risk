@@ -7,6 +7,7 @@ Reproducibility materials for **Tian Zhang and Zhirong Su**, “Finite-Alphabet 
 | Paper section | Study or result | Repository materials |
 |---|---|---|
 | III, Appendix C | Finite-action separation and uniform parameter-box certificate | `scripts/proposition_III_10_interval_certificate.py`; `results/proposition_III_10_interval_certificate.json` |
+| VI-B, VII-A (Table IV) | Operational matched-rate comparison at N = 48 | `results/table_iv_operational_matched_rate.csv`; run `python scripts/verify_table_iv.py` to verify all eight reported cells. |
 | III-B | Random-direction shell audit of the geometric conditions (Table I) | `audit/v48/h_family_random_audit.py`; `audit/v48/results/H_family_random_audit.csv`; run `python scripts/reproduce_table_i.py` to regenerate and verify the archived results. |
 | V | Source-conditioned action risk and continuous excess-drift cost | The conditional Lyapunov event-risk matrix `R_{0.005}` in Table III is reconstructed by `scripts/reproduce_table_iii_risk_matrix.py` using the shared operational model; continuous excess-drift cost is implemented in the operational and selector experiments below |
 | VI-B, VII-A | Matched-rate packet-erasure experiment and Table V calibration | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`; the 100 selected seed-level records underlying Table V are archived in `results/table_v_100_seed_calibration/table_v_seed_level.csv`, with batch totals in `table_v_batch_summary.csv`. Run `python scripts/reproduce_table_v.py` to verify the four batch summaries and pooled counts. |
@@ -19,6 +20,8 @@ Reproducibility materials for **Tian Zhang and Zhirong Su**, “Finite-Alphabet 
 | VI-H, VII-E | Independent predictive validation of action risk | `scripts/run_action_risk_predictive_validation.py`; `scripts/summarize_action_risk_validation.py`; `results/action_risk_predictive_validation/` |
 | V, supplementary analysis | Action-separation perturbation analysis | `scripts/path3_action_separation_feasibility.py`; `results/path3_action_separation/` |
 
+Table IV uses the eight-cell aggregate archived in `results/table_iv_operational_matched_rate.csv`. The `operational_packet_erasure_independent_seed20_39/` directory is a separate seed batch and is retained as supporting experiment material; it is not used as the Table IV source.
+
 Reconstruction distortion, one-step Lyapunov-event rate, source–action pair risk, and cumulative closed-loop LQR cost are reported as separate performance measures.
 
 ## Reproduction
@@ -29,7 +32,13 @@ Install the Python dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Run the matched-rate packet-erasure experiment:
+Verify the archived Table IV values:
+
+```bash
+python scripts/verify_table_iv.py
+```
+
+Run a separate 20-seed operational packet-erasure batch (seeds 20–39). This is an additional experiment run, not the archived Table IV source:
 
 ```bash
 python experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py --outdir results/operational_packet_erasure_reproduction --seeds 20 --seed-start 20 --blocks 100 --N 12 24 48 96

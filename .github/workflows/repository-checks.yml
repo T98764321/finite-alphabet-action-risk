@@ -32,6 +32,8 @@ jobs:
                   json.load(stream)
           print(f"Validated {len(files)} JSON files.")
           PY
+      - name: Verify Table IV archived values
+        run: python scripts/verify_table_iv.py
       - name: Verify Proposition III.10 interval certificate
         run: |
           python scripts/proposition_III_10_interval_certificate.py
