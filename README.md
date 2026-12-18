@@ -1,10 +1,6 @@
 # Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures
 
-Reproducibility repository for the paper:
-
-**Tian Zhang and Zhirong Su**, “Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures,” [arXiv:2612.26515v1](https://arxiv.org/abs/2612.26515).
-
-The repository is organized around the paper's Sections III–VII and Appendix C. The paper is the reference for mathematical definitions, experimental protocols, and reported conclusions. The notes below distinguish materials currently included in this repository from analyses whose scripts or derived tables are not included.
+Reproducibility materials for **Tian Zhang and Zhirong Su**, “Finite-Alphabet Action-Risk Design for Semantic Communication under Packet Erasures,” [arXiv:2612.26515v1](https://arxiv.org/abs/2612.26515).
 
 ## Paper-to-repository map
 
@@ -15,13 +11,13 @@ The repository is organized around the paper's Sections III–VII and Appendix C
 | VI-B, VII-A | Matched-rate packet-erasure experiment | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`; saved seed-level and summary results in `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` |
 | VI-C, VII-B.1 | Bitstream-based fallback audit | `scripts/v34_closed_loop_independent.py` generates the independent V34 paired closed-loop batch; `scripts/v34_message_codec_audit.py` checks bitstream serialization and decoding. Saved paired results are in `results/v34_closed_loop_bitstream_seed200_239/`. |
 | VI-D, VII-B.2 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py`; `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
-| VI-E, VII-B.3 | Finite-horizon persistence and stopped-regret validation | The dedicated stopped-regret post-processing script and required time-resolved state/action/noise histories have not been recovered. The saved VI-D trajectory aggregates are insufficient to reconstruct first-exit times and stopped-regret quantities. This part is not yet independently reproducible from the released files. |
-| VI-F, VII-C.1–3 | Binary-risk selector development, factorial mechanism audit, independent validation, and threshold sensitivity | Factorial generation and summaries: `experiments/operational_packet_erasure/audit_zero_path_factorial.py`, `audit_zero_path_factorial_layers.py`, `summarize_zero_path_factorial.py`, and `summarize_factorial_layers.py`; full factorial outputs are in `experiments/operational_packet_erasure/zero_path_factorial_audit/` and `zero_path_factorial_layer_audit/`. The independent M9/threshold-sensitivity generator is `experiments/operational_packet_erasure/validate_zero_path_riskaware_heldout_lambda0275_m9.py`; its generated result directory is not yet archived. |
+| VI-E, VII-B.3 | Finite-horizon persistence and stopped-regret validation | The paper reports the persistence and stopped-regret results. This repository does not include the post-processing script or time-resolved trajectory records needed to regenerate the first-exit and stopped-regret tables. |
+| VI-F, VII-C.1–3 | Binary-risk selector development, factorial mechanism audit, independent validation, and threshold sensitivity | Factorial generation and summaries: `experiments/operational_packet_erasure/audit_zero_path_factorial.py`, `audit_zero_path_factorial_layers.py`, `summarize_zero_path_factorial.py`, and `summarize_factorial_layers.py`; factorial outputs are in `experiments/operational_packet_erasure/zero_path_factorial_audit/` and `zero_path_factorial_layer_audit/`. The independent M9/threshold-sensitivity generator is `experiments/operational_packet_erasure/validate_zero_path_riskaware_heldout_lambda0275_m9.py`; its generated output files are not included. |
 | VI-G, VII-D | Continuous excess-drift selector and independent mean-shift validation | `scripts/continuous_cost_selector_experiment.py`; `scripts/continuous_cost_mean_shift_validation.py`; `scripts/continuous_cost_mean_shift_event_diagnostic.py`. Selector records are in `results/continuous_cost_selector_development/` and `results/continuous_cost_selector_heldout/`; mean-shift summaries and seed-level updates are in `results/continuous_cost_mean_shift_independent_280_319/` and `results/mean_shift_update/`. |
 | VI-H, VII-E | Independent predictive validation of action risk | `scripts/run_action_risk_predictive_validation.py`; `scripts/summarize_action_risk_validation.py`; `results/action_risk_predictive_validation/` |
 | V, supplementary analysis | Action-separation perturbation analysis | `scripts/path3_action_separation_feasibility.py`; `results/path3_action_separation/` |
 
-The paper reports reconstruction distortion, one-step Lyapunov-event rate, source–action pair risk, and cumulative closed-loop LQR cost as distinct quantities. These measures are not interchangeable; the repository keeps the corresponding experiments and result files separate.
+Reconstruction distortion, one-step Lyapunov-event rate, source–action pair risk, and cumulative closed-loop LQR cost are reported as separate performance measures.
 
 ## Reproduction
 
@@ -70,7 +66,7 @@ cp experiments/operational_packet_erasure/{run_operational_packet_erasure_v2_abl
 )
 ```
 
-The M9 independent binary-risk validation and threshold-sensitivity study can be run separately in a clean directory containing the operational experiment module and its validation script:
+Run the M9 independent binary-risk validation and threshold-sensitivity study separately in a clean directory:
 
 ```bash
 M9_TMP=$(mktemp -d)
@@ -98,9 +94,9 @@ python scripts/proposition_III_10_interval_certificate.py
 
 The certificate script uses the Python standard library and regenerates `results/proposition_III_10_interval_certificate.json`. It checks the rational Sturm sequence and root intervals, Weyl eigenvalue enclosures, square-root endpoint bounds, 48 region triples, and 12 ordered action pairs.
 
-## Scope of the released materials
+## Reproduction coverage
 
-The repository contains the principal executable studies and result records cited above. The V34 bitstream study and binary-risk factorial mechanism audit now have their generation scripts and associated result records. The M9/threshold-sensitivity generator is included, but its generated result directory still needs to be archived. VI-E stopped-regret remains incomplete because the dedicated post-processing implementation and required time-resolved histories have not been recovered.
+The repository includes runnable source and saved records for the matched-rate packet-erasure, V34 bitstream fallback, disjoint closed-loop, factorial mechanism, continuous-cost selector, and pair-risk prediction studies. The M9/threshold-sensitivity generator is included, but its generated output files are not part of this release. The VI-E stopped-regret results are reported in the paper; regenerating their tables requires the post-processing script and time-resolved trajectory records, which are not included.
 
 ## Citation
 
