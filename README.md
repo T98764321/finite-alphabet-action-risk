@@ -20,7 +20,7 @@ Reproducibility materials for **Tian Zhang and Zhirong Su**, “Finite-Alphabet 
 | VI-H, VII-E | Independent predictive validation of action risk | `scripts/run_action_risk_predictive_validation.py`; `scripts/summarize_action_risk_validation.py`; `results/action_risk_predictive_validation/` |
 | V, supplementary analysis | Action-separation perturbation analysis | `scripts/path3_action_separation_feasibility.py`; `results/path3_action_separation/` |
 
-Table IV uses the eight-cell aggregate archived in `results/table_iv_operational_matched_rate.csv`. The `operational_packet_erasure_independent_seed20_39/` directory is a separate seed batch and is retained as supporting experiment material; it is not used as the Table IV source.
+Table IV uses the eight-cell aggregate archived in `results/table_iv_operational_matched_rate.csv`. The `operational_packet_erasure_independent_seed20_39/` directory provides an additional 20-seed reproduction batch.
 
 Reconstruction distortion, one-step Lyapunov-event rate, source–action pair risk, and cumulative closed-loop LQR cost are reported as separate performance measures.
 
@@ -38,7 +38,7 @@ Verify the archived Table IV values:
 python scripts/verify_table_iv.py
 ```
 
-Run a separate 20-seed operational packet-erasure batch (seeds 20–39). This is an additional experiment run, not the archived Table IV source:
+Run the additional 20-seed operational packet-erasure batch (seeds 20–39):
 
 ```bash
 python experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py --outdir results/operational_packet_erasure_reproduction --seeds 20 --seed-start 20 --blocks 100 --N 12 24 48 96
@@ -127,7 +127,7 @@ The certificate script uses the Python standard library and regenerates `results
 
 ## Reproduction coverage
 
-The VI-E audit script is included and regenerates the persistence and stopped-regret trajectory records from the seed-300–339 deterministic batch; its 54-row summary covering all 3 radii, 3 block lengths, 3 erasure conditions, and 2 coding arms is included. The M9 independent binary-risk validation and threshold-sensitivity study was completed on seeds 200–239 with the frozen lambda = 0.275 setting. The repository archive at `results/risk_aware_zero_path_heldout_lambda0275_m9/` contains 2,160 held-out seed metrics, 43,200 threshold-sensitivity seed metrics, 360 threshold-sensitivity summaries, the held-out protocol, lambda summary, and paired-bootstrap audits over 40 seed clusters. The M9 generator and its shared operational dependency are included here.
+The VI-E audit regenerates the persistence and stopped-regret trajectories from the seed-300–339 batch; the 54-row summary covers all 3 radii, 3 block lengths, 3 erasure conditions, and 2 coding arms. The M9 generator and its shared operational dependency are included, together with the archived held-out and threshold-sensitivity results described in the paper-to-repository map.
 
 ## Citation
 
