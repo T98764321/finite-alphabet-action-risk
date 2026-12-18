@@ -1,0 +1,2 @@
+n_seed_clusters,mean_candidate_D_rec,mean_flat_D_rec,mean_candidate_minus_flat,seed_cluster_se,paired_bootstrap_95_low,paired_bootstrap_95_high
+40,0.6268272569444445,0.6173663194444444,0.009460937499999988,0.00099172400815843,0.007558159722222216,0.011397591145833323
