@@ -80,10 +80,24 @@ Run the independent continuous-cost mean-shift validation:
 python scripts/continuous_cost_mean_shift_validation.py --outdir results/continuous_cost_mean_shift_reproduction
 ```
 
-Run the independent pair-risk predictive validation:
+Run the independent pair-risk predictive validation and rebuild its paired-comparison and pooled-calibration tables:
 
 ```bash
-python scripts/run_action_risk_predictive_validation.py --out results/action_risk_predictive_validation_reproduction --clusters 40 --blocks 50 --replays 20 --bootstrap 4000
+PRED_TMP=results/action_risk_predictive_validation_reproduction
+python scripts/run_action_risk_predictive_validation.py --out "$PRED_TMP" --clusters 40 --blocks 50 --replays 20 --bootstrap 4000
+python scripts/summarize_action_risk_validation.py --results "$PRED_TMP"
+```
+
+Reproduce continuous-cost selector development and held-out evaluation in a fresh checkout so the archived result directories remain unchanged:
+
+```bash
+SEL_TMP=$(mktemp -d)
+git clone --depth 1 https://github.com/T98764321/finite-alphabet-action-risk.git "$SEL_TMP/repo"
+(
+  cd "$SEL_TMP/repo"
+  python scripts/continuous_cost_selector_experiment.py --mode development
+  python scripts/continuous_cost_selector_experiment.py --mode heldout --lambda-L 0.5
+)
 ```
 
 Verify the interval certificate:
