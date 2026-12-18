@@ -6,7 +6,7 @@ Reproducibility materials for **Tian Zhang and Zhirong Su**, “Finite-Alphabet 
 
 | Paper section | Study or result | Repository materials |
 |---|---|---|
-| III, Appendix C | Finite-action separation and uniform parameter-box certificate | `scripts/proposition_III_10_interval_certificate.py`; `results/proposition_III_10_interval_certificate.json` |
+| III, Table II, Appendix C | Finite-action separation and uniform parameter-box certificate | `scripts/proposition_III_10_interval_certificate.py`; `results/proposition_III_10_interval_certificate.json` |
 | VI-B, VII-A (Table IV) | Operational matched-rate comparison at N = 48 | `results/table_iv_operational_matched_rate.csv`; run `python scripts/verify_table_iv.py` to verify all eight reported cells. |
 | III-B | Random-direction shell audit of the geometric conditions (Table I) | `audit/v48/h_family_random_audit.py`; `audit/v48/results/H_family_random_audit.csv`; run `python scripts/reproduce_table_i.py` to regenerate and verify the archived results. |
 | V | Source-conditioned action risk and continuous excess-drift cost | The conditional Lyapunov event-risk matrix `R_{0.005}` in Table III is reconstructed by `scripts/reproduce_table_iii_risk_matrix.py` using the shared operational model; continuous excess-drift cost is implemented in the operational and selector experiments below |

@@ -2,6 +2,7 @@
 """Verify the eight archived operating cells reported in Table IV."""
 
 import csv
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,10 @@ def main():
             float(row["p_L_mean"]),
             float(row["q_mean"]),
         )
-        rounded = tuple(round(value, 5) for value in values)
+        rounded = tuple(
+            float(Decimal(str(value)).quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP))
+            for value in values
+        )
         if rounded != EXPECTED[key]:
             raise AssertionError(
                 f"{key}: expected {EXPECTED[key]}, observed {rounded}"
