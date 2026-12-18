@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Verify the eight archived operating cells reported in Table IV."""
+"""Verify the eight archived operating cells reported in Table IV.
+
+The published five-decimal display follows the six-decimal aggregate
+rendering used when the table values were prepared.
+"""
 
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -49,7 +53,7 @@ def main():
             float(row["q_mean"]),
         )
         rounded = tuple(
-            float(Decimal(str(value)).quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP))
+            float(Decimal(f"{value:.6f}").quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP))
             for value in values
         )
         if rounded != EXPECTED[key]:
