@@ -116,7 +116,7 @@ The certificate script uses the Python standard library and regenerates `results
 
 ## Reproduction coverage
 
-The repository includes runnable source and saved records for the matched-rate packet-erasure, V34 bitstream fallback, disjoint closed-loop, factorial mechanism, continuous-cost selector, and pair-risk prediction studies. The M9 independent binary-risk validation and threshold-sensitivity study was completed using 40 seed clusters with the frozen lambda_L=0.275 setting. Its threshold-sensitivity seed metrics and paired-bootstrap audit are retained in the experiment archive under `risk_aware_zero_path_heldout_lambda0275_m9`; those result files have not yet been copied into this GitHub release. The VI-E persistence and stopped-regret analysis was also conducted and is reported in the paper. Its intermediate trajectory and analysis artifacts are not fully packaged in this repository snapshot. These are release-archiving limitations and should not be read as unfinished experiments.
+The VI-E audit script is included and regenerates the persistence and stopped-regret trajectory records from the seed-300–339 deterministic batch. The M9 independent binary-risk validation and threshold-sensitivity study was completed on seeds 200–239 with the frozen lambda = 0.275 setting. Its local archive contains 2,160 held-out seed metrics, 43,200 threshold-sensitivity seed metrics, 360 threshold-sensitivity summaries, and a 20-row paired-risk bootstrap audit over 40 seed clusters under `semantic_control_research/risk_aware_zero_path_heldout_lambda0275_m9/`. The M9 generator and its shared operational dependency are included here; the archived CSV outputs have not yet been copied into this GitHub release.
 
 ## Citation
 
