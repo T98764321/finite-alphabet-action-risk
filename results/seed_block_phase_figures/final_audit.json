@@ -1,0 +1,101 @@
+{
+  "07H_rows": 26250,
+  "07I_rows": 91875,
+  "07I_baseline_rows": 26250,
+  "07H_baseline_rows": 26250,
+  "matched_rows": 26250,
+  "matched_noise_levels": [
+    0,
+    0.005
+  ],
+  "07I_baseline_noise_levels_without_07H_match": [],
+  "all_matched_event_counts_equal": true,
+  "matched_event_count_mismatches": 0,
+  "matched_key_definition": [
+    "seed",
+    "protocol",
+    "config",
+    "control_noise_sigma_y",
+    "q0",
+    "q1",
+    "q2"
+  ],
+  "matched_event_fields": [
+    "E_L_given_EG_count",
+    "E_G_count",
+    "E_H_count",
+    "E_S_count"
+  ],
+  "seed_blocks": 735,
+  "seed_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "grid_cells": 147,
+  "protocols": [
+    "P0",
+    "P1",
+    "P2"
+  ],
+  "configs": [
+    "Base-2x",
+    "Base-4x",
+    "Baseline",
+    "E1-2x",
+    "E1-4x",
+    "E2-2x",
+    "E2-4x"
+  ],
+  "erasure_conditions_per_block": 125,
+  "global_seed_minima_sorted": [
+    0.1362260200328221,
+    0.145042232038793,
+    0.1488603577611078,
+    0.1507695861849894,
+    0.1531766117116985
+  ],
+  "global_qL_predictive_lower_bound": 0.1362260200328221,
+  "global_epsilon_boundary": 0.10216951502461658,
+  "predictive_coverage_lower_bound": 0.8333333333333334,
+  "survival": [
+    {
+      "epsilon_target": 0.01,
+      "passing_grid_cells": 147,
+      "total_grid_cells": 147,
+      "passing_fraction": 1,
+      "global_simultaneous_pass": true
+    },
+    {
+      "epsilon_target": 0.025,
+      "passing_grid_cells": 147,
+      "total_grid_cells": 147,
+      "passing_fraction": 1,
+      "global_simultaneous_pass": true
+    },
+    {
+      "epsilon_target": 0.05,
+      "passing_grid_cells": 147,
+      "total_grid_cells": 147,
+      "passing_fraction": 1,
+      "global_simultaneous_pass": true
+    },
+    {
+      "epsilon_target": 0.1,
+      "passing_grid_cells": 147,
+      "total_grid_cells": 147,
+      "passing_fraction": 1,
+      "global_simultaneous_pass": true
+    },
+    {
+      "epsilon_target": 0.15,
+      "passing_grid_cells": 112,
+      "total_grid_cells": 147,
+      "passing_fraction": 0.7619047619047619,
+      "global_simultaneous_pass": false
+    }
+  ],
+  "interpretation": "The 5/6 statement is a predictive coverage guarantee for the future complete seed-block empirical statistic, conditional on exchangeability of complete seed vectors."
+}
