@@ -55,6 +55,29 @@ Run its bitstream codec audit:
 python scripts/v34_message_codec_audit.py --seed-start 200 --seed-count 40 --horizon 100
 ```
 
+Reproduce the zero-path factorial mechanism audit and its source-layer decomposition in a clean temporary directory (the scripts create fixed output-directory names):
+
+```bash
+REPRO_TMP=$(mktemp -d)
+cp experiments/operational_packet_erasure/{run_operational_packet_erasure_v2_ablation2.py,audit_zero_path_factorial.py,audit_zero_path_factorial_layers.py,summarize_zero_path_factorial.py,summarize_factorial_layers.py,summarize_final_factorial_evidence.py,validate_zero_path_riskaware_heldout_lambda0275_m9.py} "$REPRO_TMP/"
+(
+  cd "$REPRO_TMP"
+  python audit_zero_path_factorial.py
+  python summarize_zero_path_factorial.py
+  python audit_zero_path_factorial_layers.py
+  python summarize_factorial_layers.py
+  python summarize_final_factorial_evidence.py
+)
+```
+
+The M9 independent binary-risk validation and threshold-sensitivity study can be run separately in a clean directory containing the operational experiment module and its validation script:
+
+```bash
+M9_TMP=$(mktemp -d)
+cp experiments/operational_packet_erasure/{run_operational_packet_erasure_v2_ablation2.py,validate_zero_path_riskaware_heldout_lambda0275_m9.py} "$M9_TMP/"
+(cd "$M9_TMP" && python validate_zero_path_riskaware_heldout_lambda0275_m9.py)
+```
+
 Run the independent continuous-cost mean-shift validation:
 
 ```bash
