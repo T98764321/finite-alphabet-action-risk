@@ -12,7 +12,7 @@ The repository is organized around the paper's Sections III–VII and Appendix C
 |---|---|---|
 | III, Appendix C | Finite-action separation and uniform parameter-box certificate | `scripts/proposition_III_10_interval_certificate.py`; `results/proposition_III_10_interval_certificate.json` |
 | V | Source-conditioned action risk and continuous excess-drift cost | Implementations used by the operational and selector experiments below |
-| VI-A, VII-A | Matched-rate packet-erasure experiment | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`; saved seed-level and summary results in `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` |
+| VI-B, VII-A | Matched-rate packet-erasure experiment | `experiments/operational_packet_erasure/run_operational_packet_erasure_independent.py`; saved seed-level and summary results in `experiments/operational_packet_erasure/operational_packet_erasure_independent_seed20_39/` |
 | VI-C, VII-B.1 | Bitstream-based fallback audit | Saved bitstream replay outputs in `results/v34_closed_loop_bitstream_seed200_239/`. The dedicated replay script is not included in this repository. |
 | VI-D, VII-B.2 | Disjoint closed-loop evaluation | `experiments/operational_packet_erasure/route_b_v2_disjoint_closed_loop.py`; `results/route_b_v2_disjoint_closed_loop_seed300_339/` |
 | VI-E, VII-B.3 | Finite-horizon persistence and stopped-regret validation | Uses the VI-D trajectories in `results/route_b_v2_disjoint_closed_loop_seed300_339/trajectory_level_results.csv`. The stopped-regret post-processing script and derived tables are not included. |
